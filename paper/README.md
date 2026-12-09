@@ -5,7 +5,7 @@ Anonymous IJCAI-27 main-track submission and its supplementary material.
 | File | What it is |
 |---|---|
 | `main.tex`, `main.pdf` | The paper: 7 pages of content, references from page 7 (8 pages in total). |
-| `appendix.tex`, `appendix.pdf` | Supplementary material (22 pages): proofs, all tables, pre-registration, reproducibility. |
+| `appendix.tex`, `appendix.pdf` | Supplementary material (23 pages): proofs, all tables, pre-registration, reproducibility. |
 | `refs.bib` | References; every entry is marked with its verification status. |
 | `ijcai27.sty`, `named.bst` | IJCAI-27 style files (replace with the files from https://www.ijcai.org/authors_kit before submitting). |
 | `figures/architecture.tex` | Figure 1, the architecture diagram (TikZ). |

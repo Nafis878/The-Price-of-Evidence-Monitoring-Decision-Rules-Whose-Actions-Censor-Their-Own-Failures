@@ -516,3 +516,10 @@ Prompted by a self-review of what a hostile reviewer would attack.
 - **No change from D25.** Every value is within .004 of D27. Real-data outcomes are dominated by
   the audit design. The detector's advantage shows in the controlled simulations (F5).
 - **Determinism.** tools/provenance.py determinism: identical across runs.
+
+## D31: correction of the D30 "within .004" statement (2026-12-10)
+- **Finding.** D30 says every value is within .004 of D27. That holds for the 12 violation rates
+  that enter the eight H2 tests (largest change .0038), not for every cell: over all 270 cells the
+  largest change is .0197 (stratified audits; results/FINAL_VS_FINAL2.md).
+- **Change.** The paper now says "every violation rate in the H2 tests agrees within 0.004", and
+  the statement is computed by experiments/compare_designs.py. No result changes.

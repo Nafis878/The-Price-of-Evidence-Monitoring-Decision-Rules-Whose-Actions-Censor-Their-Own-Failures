@@ -23,7 +23,7 @@ in `main.tex`, the source file and line, and whether the automatic check passed.
 | Thm 8(d) | a deficit of 9--17\% | docs/THEORY.md:298 | recomputed: 9.5% to 16.7% (checks/check_theory.py) | ok |
 | Sec. 5.1 | (100{,}000 flips) | docs/PREREGISTRATION.md:30 |  | ok |
 | Sec. 5.1 | (10{,}000 resamples) | docs/PREREGISTRATION.md:38 |  | ok |
-| Sec. 5.1 | every cell agrees within $0.004$ | docs/DECISIONS.md:516 | D30 | ok |
+| Sec. 5.1 | the H2 rates agree within $0.004$ | results/FINAL_VS_FINAL2.md:5 | experiments/compare_designs.py; over all 270 cells the largest change is 0.0197 | ok |
 | Sec. 5.2 | $\mu_1\in\{0.15,0.2,0.25,0.3,0.4,0.5\}$ | docs/PREREGISTRATION.md:94 | amendment 2 | ok |
 | Sec. 5.2 | $\nu\in\{0,100,500,2000,8000\}$ | docs/PREREGISTRATION.md:95 | amendment 2 | ok |
 | Sec. 5.2 | $H=10{,}000$ | experiments/strong_baselines.py:32 | setting | ok |

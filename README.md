@@ -35,6 +35,7 @@ benchmark on C-MAPSS, N-CMAPSS and the Severson battery cells.
 | F3, the gap closes as α → 0 (appendix Tables 7–8) | `results/sim2/price_of_evidence_alpha_mu*.csv` → `results/F3_REPEAT.md` | `experiments/price_of_evidence.py --alpha-sweep`, `experiments/f3_repeat.py` |
 | Table 2 (H2), H1, H3 and S1–S4 (appendix Tables 10–12) | `results/final2/track_p_*.parquet` → `results/STATS_final2.md` | `experiments/track_p.py`, `experiments/stats.py` |
 | All real-data cells (appendix Tables 13–25) | `results/final2/` → `results/REPORT.md` | `experiments/report.py` |
+| First design vs final detector on real data (Section 5.1, appendix E) | `results/final/`, `results/final2/` → `results/FINAL_VS_FINAL2.md` | `experiments/compare_designs.py` |
 | Every table in `paper/` | `paper/tables/*.tex` | `paper/checks/gen_tables.py` (no number typed by hand) |
 | Every number in the main text, with its source line | `paper/NUMBERS_CHECK.md` | `paper/checks/numbers_check.py` |
 | Pre-registration and amendments (appendix E) | `docs/PREREGISTRATION.md` | — |
@@ -82,7 +83,8 @@ tools/             provenance and determinism checks; notebook generators
 Kept for the record, as the paper's appendix states; no claim about the final detector uses them.
 
 - `results/final/`, `results/sim/`, `results/STATS.md`, `results/SIM_STATS.md`: the superseded first
-  design (D25), reported in the paper only as an ablation and in the pre-registration history.
+  design (D25). The paper uses them only as an ablation, in the pre-registration history, and for the
+  first-vs-final comparison in `results/FINAL_VS_FINAL2.md`.
 - `results/*.csv`, `results/price_of_evidence.*`, `results/track_*.parquet` and `.json` at the top of `results/`:
   pilot and exploratory runs from before the confirmatory runs.
 - `experiments/track_c.py`, `experiments/track_l.py`, `experiments/late_change.py`, `experiments/sim_stats.py`,

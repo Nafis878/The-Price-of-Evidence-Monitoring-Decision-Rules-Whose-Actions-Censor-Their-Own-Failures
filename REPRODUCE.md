@@ -45,6 +45,7 @@ PYTHONPATH=. python experiments/strong_stats.py           # F5 (stronger baselin
 PYTHONPATH=. python experiments/f3_repeat.py              # F3 repeat -> results/F3_REPEAT.md
 python experiments/stats.py results/final2                # H1, H2 on real data -> results/STATS_final2.md
 python experiments/report.py                              # every table -> results/REPORT.md (no number typed by hand)
+python experiments/compare_designs.py                     # first vs final detector on real data -> results/FINAL_VS_FINAL2.md
 python tools/provenance.py manifest results/final2        # SHA-256 of code, data manifest, environment, results
 ```
 
@@ -56,6 +57,7 @@ python tools/provenance.py manifest results/final2        # SHA-256 of code, dat
 | Price-of-evidence figure; gap closes as alpha -> 0 | results/final2/price_of_evidence.png/.pdf, results/F3_REPEAT.md | steps 2, 4 |
 | Main Track P tables | results/final2/*.parquet → results/REPORT.md | steps 3–4 |
 | Real-data significance tests (H1, H2) and CIs | results/STATS_final2.md | step 4 |
+| First design vs final detector on real data (Section 5.1, appendix E) | results/FINAL_VS_FINAL2.md | step 4 |
 | Pre-registration and amendments | docs/PREREGISTRATION.md | — |
 | Design history and every deviation | docs/DECISIONS.md | — |
 

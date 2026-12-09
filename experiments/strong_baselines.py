@@ -5,7 +5,7 @@ audited outcomes themselves) on common random numbers, so every comparison is pa
 
     PYTHONPATH=. python experiments/strong_baselines.py --setting change0 --mus 0.25 --reps 1000
     PYTHONPATH=. python experiments/strong_baselines.py --setting late --nus 2000 --reps 1000
-    PYTHONPATH=. python experiments/strong_baselines.py --calibrate          # GLR / CUSUM thresholds
+    PYTHONPATH=. python experiments/strong_baselines.py --calibrate --cal-reps 4000   # GLR / CUSUM thresholds
 
 Detectors (eps = .1, alpha = .05):
 * ours (anytime) / ours (horizon H)         BettingClaimDetector, centered loss
@@ -212,7 +212,7 @@ def main():
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--calibrate", action="store_true")
-    ap.add_argument("--cal-reps", type=int, default=2000)
+    ap.add_argument("--cal-reps", type=int, default=4000)   # 4,000 replicates per audit rate, as in the paper
     ap.add_argument("--cal-out", type=Path, default=CAL)
     a = ap.parse_args()
     if a.calibrate:

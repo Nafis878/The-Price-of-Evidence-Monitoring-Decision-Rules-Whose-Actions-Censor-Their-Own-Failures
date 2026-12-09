@@ -67,7 +67,7 @@ add("Thm 8(d)", "a deficit of 9--17\\%", TH, r"by 9–17%", "recomputed: 9.5% to
 # ---- protocol
 add("Sec. 5.1", "(100{,}000 flips)", PR, r"100,000 flips", "")
 add("Sec. 5.1", "(10{,}000 resamples)", PR, r"10,000 resamples", "")
-add("Sec. 5.1", "every cell agrees within $0.004$", DE, r"Every value is within \.004 of D27", "D30")
+add("Sec. 5.1", "the H2 rates agree within $0.004$", "results/FINAL_VS_FINAL2.md", r"entering the H2 tests: 12; largest absolute change 0\.0038", "experiments/compare_designs.py; over all 270 cells the largest change is 0.0197")
 # ---- simulations
 add("Sec. 5.2", "$\\mu_1\\in\\{0.15,0.2,0.25,0.3,0.4,0.5\\}$", PR, r"mu1 ∈ \{\.15, \.2, \.25, \.3, \.4, \.5\} × p ∈ \{\.1, \.3\} \(12 cells\)", "amendment 2")
 add("Sec. 5.2", "$\\nu\\in\\{0,100,500,2000,8000\\}$", PR, r"nu ∈ \{0, 100, 500, 2000, 8000\} with mu0 = \.05, mu1 = \.25, p = \.3", "amendment 2")

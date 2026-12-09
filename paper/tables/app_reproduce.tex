@@ -61,6 +61,8 @@ python experiments/stats.py results/final2  # H1, H2 on real data -> \
       results/STATS_final2.md
 python experiments/report.py  # every table -> results/REPORT.md (no number typed \
       by hand)
+python experiments/compare_designs.py  # first vs final detector on real data -> \
+      results/FINAL_VS_FINAL2.md
 python tools/provenance.py manifest results/final2  # SHA-256 of code, data \
       manifest, environment, results
 \end{verbatim}}
@@ -72,6 +74,7 @@ Stronger baselines (competitive ratio, per-cell tests) & results/STRONG\_STATS.m
 Price-of-evidence figure; gap closes as alpha -\textgreater{} 0 & results/final2/price\_of\_evidence.png/.pdf, results/F3\_REPEAT.md & steps 2, 4 \\
 Main Track P tables & results/final2/*.parquet $\to$ results/REPORT.md & steps 3--4 \\
 Real-data significance tests (H1, H2) and CIs & results/STATS\_final2.md & step 4 \\
+First design vs final detector on real data (Section 5.1, appendix E) & results/FINAL\_VS\_FINAL2.md & step 4 \\
 Pre-registration and amendments & docs/PREREGISTRATION.md & --- \\
 Design history and every deviation & docs/DECISIONS.md & --- \\
 \bottomrule\end{tabular}\end{center}

@@ -318,7 +318,7 @@ Let $b_k=g_k/\eps$ and, for $\mu$ with $b^{*}(\mu)\,\eps\in[g_1,g_K]=[0.02,0.5]$
 \end{alemma}
 
 \begin{proof}
-The range follows from $b^{*}\eps=(\mu-\eps)/(1-\eps)$. The function $\eta(\mu)$ vanishes when $b^{*}(\mu)$ is a grid point and has one local maximum between consecutive grid points, where the two neighbouring bets give the same growth. We evaluated it on $10^{5}$ equally spaced values of $\mu$ in $[0.118,0.55]$ (script \texttt{checks/check\_delta.py}). The 19 local maxima decrease from $0.006445$ at $\mu=0.11965$ to $0.004311$ at $\mu=0.3955$ and rise again to $0.004533$ at $\mu=0.51499$; the third one is $0.006220$ at $\mu=0.12758$. As a consistency check, a second-order expansion of $g_\mu$ around $b^{*}$ gives $\eta(\mu)\approx(1-\rho)^{2}$ for a bet $\rho\,b^{*}$; the worst case between two grid points of ratio $q=25^{1/19}=1.1846$ is $\rho=2/(1+q)$, that is $\eta\approx0.0071$ in the limit $\mu\downarrow\eps$, slightly above the exact value on the range.
+The range follows from $b^{*}\eps=(\mu-\eps)/(1-\eps)$. The function $\eta(\mu)$ vanishes when $b^{*}(\mu)$ is a grid point and has one local maximum between consecutive grid points, where the two neighbouring bets give the same growth. We evaluated it on $10^{5}$ equally spaced values of $\mu$ in $[0.118,0.55]$ (script \texttt{paper/checks/check\_delta.py}). The 19 local maxima decrease from $0.006445$ at $\mu=0.11965$ to $0.004311$ at $\mu=0.3955$ and rise again to $0.004533$ at $\mu=0.51499$; the third one is $0.006220$ at $\mu=0.12758$. As a consistency check, a second-order expansion of $g_\mu$ around $b^{*}$ gives $\eta(\mu)\approx(1-\rho)^{2}$ for a bet $\rho\,b^{*}$; the worst case between two grid points of ratio $q=25^{1/19}=1.1846$ is $\rho=2/(1+q)$, that is $\eta\approx0.0071$ in the limit $\mu\downarrow\eps$, slightly above the exact value on the range.
 \end{proof}
 
 \begin{restated}{Theorem 8(c) (Attainment)}
@@ -338,7 +338,7 @@ Unaudited assets contribute factors equal to $1$. Index audits by $n=1,2,\dots$ 
 \[
     d\;\E_1[n_\beta]=\E_1[Z_{n_\beta}]\ \le\ \beta+\log\Bigl(1+\bar c\,\frac{1-\eps}{\eps}\Bigr),
 \]
-because the walk exceeds $\beta$ by at most one increment. Dividing by $d\ge(1-\eta)\KL(\mu_1\|\eps)$ gives the bound on $\E_1[N_\sigma]$. The identity for $\E_1[\Phi_\sigma]$ is Step~2 of the proof of Theorem~7, which holds for any revocation time with $\E_1[N_\sigma]<\infty$. The ratio to the lower bound is $(\log(1/\alpha)+C_\eps)/((1-\eta)\log(1/\alpha))\to1/(1-\eta)$. The numerical values are computed by \texttt{checks/check\_theory.py}: $c_w=0.47399$, $w_1=c_w/(2\log^{2}2)=0.49328$, $\log(2K/w_1)=4.3956$ and $\log5.5=1.7047$.
+because the walk exceeds $\beta$ by at most one increment. Dividing by $d\ge(1-\eta)\KL(\mu_1\|\eps)$ gives the bound on $\E_1[N_\sigma]$. The identity for $\E_1[\Phi_\sigma]$ is Step~2 of the proof of Theorem~7, which holds for any revocation time with $\E_1[N_\sigma]<\infty$. The ratio to the lower bound is $(\log(1/\alpha)+C_\eps)/((1-\eta)\log(1/\alpha))\to1/(1-\eta)$. The numerical values are computed by \texttt{paper/checks/check\_theory.py}: $c_w=0.47399$, $w_1=c_w/(2\log^{2}2)=0.49328$, $\log(2K/w_1)=4.3956$ and $\log5.5=1.7047$.
 \end{proof}
 
 The constant $\log(2K/w_1)$ is the whole cost of not knowing $\mu_1$: $\log K$ for the grid, $\log(1/w_1)$ for the start time, and $\log2$ for sharing the wealth with the other half. The argument uses no regret bound. At $\alpha=0.05$ the additive constant is not negligible against $\log(1/\alpha)=3.0$, which is why the measured ratio is $1.44$ to $1.60$ there and decreases as $\alpha$ decreases (Table~\ref{tab:app-f3a}); the oracle test that knows $\mu_1$ is also above $1$ at $\alpha=0.05$ because of overshoot and discreteness.
@@ -367,7 +367,7 @@ The increment $y_i$ depends on the data only through $Y_i=A_i\Vp_i$, which is $\
 with equality only for the bet $\lambda^{\dagger}=p(\mu_1-\eps)/(\eps(1-p\eps))$ at which $Q_\lambda=\mathrm{Bern}(p\mu_1)$. For the strict inequality, the pair $(A_i,A_i\Vp_i)$ has divergence $p\,\KL(\mu_1\|\eps)$ between $\PP_1$ and the boundary null, because $A_i\sim\mathrm{Bernoulli}(p)$ under both and $\Vp_i$ is seen only when $A_i=1$. $Y_i$ is a function of this pair, so the data-processing inequality gives $\KL(p\mu_1\|p\eps)\le p\,\KL(\mu_1\|\eps)$, with equality only if the likelihood ratio of the pair is a function of $Y_i$. It is not: the outcomes $(A_i,\Vp_i)=(1,0)$ and $A_i=0$ both give $Y_i=0$ but have likelihood ratios $(1-\mu_1)/(1-\eps)\ne1$ and $1$.
 \end{proof}
 
-For $\eps=0.1$ the relative deficit $1-\KL(p\mu_1\|p\eps)/(p\,\KL(\mu_1\|\eps))$ ranges from $0.095$ to $0.167$ over $p\in[0.1,0.3]$ and $\mu_1\in[0.2,0.4]$ (computed on a $21\times21$ grid by \texttt{checks/check\_theory.py}, which also confirms the closed form against a direct numerical maximization over $\lambda$). The centered loss avoids the deficit because an unaudited asset leaves the wealth unchanged, which amounts to keeping the audit indicator.
+For $\eps=0.1$ the relative deficit $1-\KL(p\mu_1\|p\eps)/(p\,\KL(\mu_1\|\eps))$ ranges from $0.095$ to $0.167$ over $p\in[0.1,0.3]$ and $\mu_1\in[0.2,0.4]$ (computed on a $21\times21$ grid by \texttt{paper/checks/check\_theory.py}, which also confirms the closed form against a direct numerical maximization over $\lambda$). The centered loss avoids the deficit because an unaudited asset leaves the wealth unchanged, which amounts to keeping the audit indicator.
 
 \begin{restated}{Theorem 8(e) (Two halves)}
 $M_t\ge\frac12\max(E_t,G_t)$. After a change at $\nu$ the best term of $G$ pays $\log(1/w_\nu)=\log\nu+2\log\log\nu+O(1)$ nats.
@@ -402,7 +402,7 @@ Neither policy dominates. Revoke-on-alarm pays no failures and reacts as soon as
 \subsection{Numerical Verification of the Constants}
 \label{app:constants}
 
-Every constant in the statements above was recomputed independently while the paper was written. Table~\ref{tab:constants} lists them with the script that produces each one; both scripts are in the \texttt{checks/} folder of the repository and need only NumPy.
+Every constant in the statements above was recomputed independently while the paper was written. Table~\ref{tab:constants} lists them with the script that produces each one; both scripts are in the \texttt{paper/checks/} folder of the repository and need only NumPy.
 
 \begin{table}[h]
 \centering
@@ -508,7 +508,7 @@ The text below reproduces the pre-registration file of the repository without ch
 \medskip
 \input{tables/app_prereg.tex}
 
-\paragraph{Deviations and disclosures.} (1) After the first registered design lost to stronger baselines in pilots, the detector was changed and Amendment~2 was written before any confirmatory run; the families F1, F2 and F4 of the simulation amendment concern the first design and are superseded, and their results are kept in the repository and used for no claim. (2) The real-data hypotheses H1 and H2 were first evaluated with the first design and then re-run, with the analysis unchanged, with the final detector; the same five of eight H2 tests are significant and every violation rate agrees within $0.004$. (3) The per-cell analysis F5b initially merged two cells that carry the same parameters (immediate change and late change with $\nu=0$) into one; the analysis was corrected to the registered 17 cells and 102 tests before per-cell results were read. (4) The simulation claims on the decrease of the ratio with $\alpha$ were informed by a 150-replication pilot and are confirmatory replications, as the registration states.
+\paragraph{Deviations and disclosures.} (1) After the first registered design lost to stronger baselines in pilots, the detector was changed and Amendment~2 was written before any confirmatory run; the families F1, F2 and F4 of the simulation amendment concern the first design and are superseded, and their results are kept in the repository and used for no claim. (2) The real-data hypotheses H1 and H2 were first evaluated with the first design and then re-run, with the analysis unchanged, with the final detector; the same five of eight H2 tests are significant and every violation rate that enters the H2 tests agrees within $0.004$ (\texttt{results/FINAL\_VS\_FINAL2.md}). (3) The per-cell analysis F5b initially merged two cells that carry the same parameters (immediate change and late change with $\nu=0$) into one; the analysis was corrected to the registered 17 cells and 102 tests before per-cell results were read. (4) The simulation claims on the decrease of the ratio with $\alpha$ were informed by a 150-replication pilot and are confirmatory replications, as the registration states.
 
 %% =====================================================================================================
 \section{Reproducibility}
@@ -519,7 +519,7 @@ An anonymized repository will be provided. It contains the code, the data manife
 \medskip
 \input{tables/app_reproduce.tex}
 
-\paragraph{Paper-side checks.} The tables of the paper and of this supplement are produced by \texttt{checks/gen\_tables.py} from the result files. Figure~2 of the paper is drawn from the paired simulation runs by the plotting code of the repository; \texttt{figures/relayout\_fig1.py} redraws it at print size from the same files.
+\paragraph{Paper-side checks.} The tables of the paper and of this supplement are produced by \texttt{paper/checks/gen\_tables.py} from the result files. Figure~2 of the paper is drawn from the paired simulation runs by the plotting code of the repository; \texttt{paper/figures/relayout\_fig1.py} redraws it at print size from the same files.
 
 \bibliographystyle{named}
 \bibliography{refs}

@@ -14,13 +14,13 @@ for mu in mus:
     best=max(growth(b,mu) for b in bs)
     loss=1-best/kl(mu,eps)
     if loss>worst: worst,arg=loss,mu
-print("delta max",worst,"at mu",arg,"1/(1-d)",1/(1-worst), "mu range",mus[0],mus[-1])
+print("eta max (coarse grid; exact value from check_delta.py)",worst,"at mu",arg,"1/(1-d)",1/(1-worst), "mu range",mus[0],mus[-1])
 # also nearest-grid (not best) choice
 worst2=0
 for mu in mus:
     bstar=(mu-eps)/(eps*(1-eps)); k=np.argmin(np.abs(np.log(g/eps)-np.log(bstar)))
     loss=1-growth(g[k]/eps,mu)/kl(mu,eps); worst2=max(worst2,loss)
-print("delta nearest",worst2)
+print("eta, bet at the nearest grid point",worst2)
 # plain IPCW growth = KL(p mu || p eps) vs p KL
 lo,hi=1,0
 for p in np.linspace(0.1,0.3,21):
