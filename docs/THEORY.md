@@ -1,5 +1,9 @@
 # Theory: self-expiring certificates for maintenance rules
 
+> **Numbering follows the paper** (IJCAI submission, `paper/main.tex`): Definitions 1–2, Proposition 3 (issuance),
+> Theorems 4–8 and Proposition 9. Theorems 2–3 of Part I belong to the teardown setting and are not in the paper.
+> The grid loss of Theorem 8 is called η (δ is the issuance confidence). Full proofs: `paper/appendix.tex`, Section A.
+
 Notation matches the code: `phmbench.certify` (issuance), `phmbench.monitor` (revocation),
 `phmbench.run.lifecycle` (deployment). Proofs are sketches at the level a paper appendix expands.
 
@@ -20,7 +24,7 @@ early are safe, while the violations sit among the late endings. Releasing outco
 gives the monitor a sequence that is *not* exchangeable even when nothing changes, and the
 guarantees below would fail. Releasing in entry order costs at most one asset life of extra delay.
 
-## Theorem 1: issuance (PAC, selection-aware)
+## Proposition 3 (issuance; PAC, selection-aware)
 
 Let H_j : p_{P_pre}(r_j) > ε, with p-value π_j = P(Bin(n, ε) ≤ v_j) (exact Clopper–Pearson). The
 certificate is issued for r̂ chosen among the rejected H_j: fixed-sequence (test r_1, r_2, … at level δ,
@@ -30,13 +34,13 @@ stop at the first non-rejection) or Bonferroni (level δ/m). Then
 
 *Proof.* Given D_prop the candidates are fixed and D_cal ~ P_pre^n independent, so each π_j is valid
 (P(π_j ≤ u) ≤ u under H_j, by binomial monotonicity in p). Fixed-sequence and Bonferroni control the
-family-wise error rate at δ (Learn-then-Test, Angelopoulos et al. 2021). Issuing a false
+family-wise error rate at δ (Learn-then-Test, Angelopoulos et al. 2025). Issuing a false
 certificate requires rejecting a true H_j. ∎
 
 *Remarks.* (i) n ≥ log δ / log(1−ε) is necessary to certify at all (`min_assets`): 59 for ε = δ = 0.05.
 (ii) Calibration must not be used to propose (the orchestrator keeps them disjoint and records hashes).
 
-## Theorem 2: no false revocation
+## Theorem 2: no false revocation (Part I, teardown setting; not in the paper)
 
 Fix horizon H. Suppose that while the certificate is active the covered assets are i.i.d. from some
 P with p_P(r̂) ≤ ε (**claim true**). Then the claim channel (`ClaimDetector`, threshold H/α₁)
@@ -62,7 +66,7 @@ it** (C-MAPSS FD001→FD003 in DECISIONS D7). The assumption channel trades that
 Naive monitors (repeated window tests, CUSUM tuned for detection) have no such guarantee and revoke
 falsely 55–73% of the time at p = ε over 300 outcomes (D7).
 
-## Theorem 3: bounded detection delay and silent exposure
+## Theorem 3: bounded detection delay and silent exposure (Part I, teardown setting; not in the paper)
 
 Suppose from covered asset ν on, V_i are i.i.d. Bernoulli(p) with p > ε (**harmful change**). Let
 g(λ) = p log(1 + λ(1 − ε)) + (1 − p) log(1 − λε) and λ* = argmax_{λ ∈ Λ} g(λ) (g(λ*) > 0 for a fine
@@ -130,7 +134,7 @@ The shield removes positivity exactly for units about to fail, so V itself is no
 under shielded audits; V⁺ is, and certificates/monitors are stated for V⁺. (Without a shield,
 V⁺ = V.)
 
-## Lemma 5 (unbiased IPCW loss)
+## Theorem 5(i) (unbiased IPCW loss)
 Let A_i ~ Bernoulli(p_i) be drawn at τ_i independently of the future given the history, with
 p_i ≥ p_min a function of the history up to τ_i. An audited asset is kept for k − 1 more steps
 (or until the shield fires). Define L_i = F_i + (1 − F_i) A_i V⁺_i / p_i. Then
@@ -146,7 +150,7 @@ under H0.
 predictable λ_i ∈ [0, λ_max] has P(ever revoke) ≤ α at threshold 1/α. Averages of such martingales, including
 mixtures over bets and start times, are covered too. So is the detector of Theorem 8, with plain
 or centered IPCW losses.
-- *Why.* Lemma 5 gives E[1 + λ_i(L_i − ε) | past] ≤ 1. Every factor is ≥ 1 − c̄ > 0, because
+- *Why.* Theorem 5(i) gives E[1 + λ_i(L_i − ε) | past] ≤ 1. Every factor is ≥ 1 − c̄ > 0, because
   λ_max(ε − L_min) = c̄ < 1, where L_min = 0 for plain IPCW and ε − ε/p_min for centered IPCW.
 - *What this covers.* Ville's inequality then gives the bound with no horizon. Any predictable
   p_i is allowed: stratified designs, and escalation after an alarm (verify-on-alarm,
@@ -275,18 +279,18 @@ asset, or KL per audit. This needs b* ≤ c̄/ε, i.e. μ₁ ≤ ε + c̄(1 − 
 μ₁ ∈ [0.118, 0.55] for ε = 0.1.
 - Lower-bound M_t by a single term: ½ · (1/K) · w_1 times the wealth of grid bet k*, the grid
   point closest to λ*.
-- The grid is geometric with ratio 1.185, so the growth rate of λ_{k*} is ≥ (1 − δ) · KL per
-  audit. Here δ = max over μ₁ of the relative growth loss, computed exactly: δ ≤ 0.0062 on the
-  whole range.
+- The grid is geometric with ratio 25^(1/19) = 1.1846, so the growth rate of λ_{k*} is ≥ (1 − η) · KL per
+  audit. Here η = max over μ₁ of the relative growth loss, computed exactly: η ≤ 0.0065 on the
+  whole range (0.00645 at μ₁ = 0.1197; η ≤ 0.0063 for μ₁ ≥ 0.125; paper/checks/check_delta.py).
 - log M_n ≥ Σ_{audits} log(1 + λ_{k*} x_i) − log(2K/w_1). This is a random walk with drift
-  ≥ (1 − δ) KL per audit, shifted by a constant.
+  ≥ (1 − η) KL per audit, shifted by a constant.
 - Wald's identity, with bounded overshoot (|log(1 + λ x)| is bounded), gives
 
-    E₁[N] ≤ (log(1/α) + log(2K/w_1) + O(1)) / ((1 − δ) KL(μ₁ ‖ ε)),
+    E₁[N] ≤ (log(1/α) + log(2K/w_1) + O(1)) / ((1 − η) KL(μ₁ ‖ ε)),
 
   and E₁[F] = (1 − r) μ₁ E₁[N].
 
-So E₁[F] / (Theorem 7 bound) → 1/(1 − δ) ≤ 1.0062 as α → 0. The constant log(2K/w_1) is the whole
+So E₁[F] / (Theorem 7 bound) → 1/(1 − η) ≤ 1.0065 as α → 0. The constant log(2K/w_1) is the whole
 price of not knowing μ₁. Unlike the running-GRAPA argument used for D25, this proof needs no
 regret bound.
 
@@ -321,10 +325,10 @@ results/F3_REPEAT.md). The ratio of mean failures to the bound shrinks toward 1 
 | Final detector, μ₁ = 0.4 | 1.60 | 1.17 |
 | D25, μ₁ = 0.25 | 1.68 | 1.23 |
 | D25, μ₁ = 0.4 | 1.75 | 1.20 |
-| aGRAPA | | stays at 1.66–1.86 (no convergence) |
-| Oracle SPRT that knows μ₁ | 1.18 | 1.03–1.04 |
+| aGRAPA (ablation), μ₁ = 0.25 / 0.4 | 1.89 / 2.35 | 1.59 / 1.87 (no convergence) |
+| Oracle SPRT that knows μ₁, μ₁ = 0.25 / 0.4 | 1.12 / 1.26 | 1.01 / 1.04 |
 
-At α = 0.05 even the oracle pays 18% above the bound, because of overshoot and discreteness.
+At α = 0.05 even the oracle pays 12–26% above the bound, because of overshoot and discreteness.
 The decrease is significant for both μ₁ values (F3 repeat, Holm p = 2e-4).
 
 **Against 6 stronger baselines.** 17 change scenarios, 1,000 common-random-number replicates
@@ -339,7 +343,7 @@ about the claim; they can only *direct where evidence is bought*. Two valid poli
 <= alpha; revocation costs zero failures but also fires on harmless drift (needless revocations,
 paid in exploration).
 (b) Verify-on-alarm: an alarm raises the audit propensity of later triggers to p_alarm. The
-alarm time is a stopping time of the observed history, so propensities stay predictable, Lemma 5
+alarm time is a stopping time of the observed history, so propensities stay predictable, Theorem 5(i)
 and Theorem 8 hold unchanged, and only the claim channel revokes at full alpha:
 P(false revocation) <= alpha, and a harmless drift is never revoked unless the claim test
 rejects. The price is Theorem 7's failure floor, paid only after an alarm, at delay ~ 1/p_alarm.

@@ -16,11 +16,11 @@ in `main.tex`, the source file and line, and whether the automatic check passed.
 | Intro, 5.2 | from $1.44$--$1.60$ at $\alpha=0.05$ to $1.17$ | results/F3_REPEAT.md:22 | mu1 = .25 | ok |
 | Intro, 5.2 | from $1.60$ to $1.17$ at $\mu_1=0.4$ | results/F3_REPEAT.md:23 | mu1 = .4 | ok |
 | Sec. 2 | 22 assets for $\eps=\delta=0.1$ | docs/DECISIONS.md:99 | also checks/check_theory.py | ok |
-| Sec. 3.3 | $8.1$ failures at $\mu_1=0.25$ and $3.9$ at $\mu_1=0.4$ | docs/THEORY.md:222 | recomputed: 8.111 and 3.850 (checks/check_theory.py) | ok |
-| Sec. 4 | a half-life of 20 assets | docs/THEORY.md:245 | detector definition | ok |
-| Sec. 4 | $K=20$ bets | docs/THEORY.md:247 | detector definition | ok |
-| Sec. 4, Thm 8(c) | $\mu_1\in[0.118,0.55]$ | docs/THEORY.md:275 | recomputed | ok |
-| Thm 8(d) | a deficit of 9--17\% | docs/THEORY.md:294 | recomputed: 9.5% to 16.7% (checks/check_theory.py) | ok |
+| Sec. 3.3 | $8.1$ failures at $\mu_1=0.25$ and $3.9$ at $\mu_1=0.4$ | docs/THEORY.md:226 | recomputed: 8.111 and 3.850 (checks/check_theory.py) | ok |
+| Sec. 4 | a half-life of 20 assets | docs/THEORY.md:249 | detector definition | ok |
+| Sec. 4 | $K=20$ bets | docs/THEORY.md:251 | detector definition | ok |
+| Sec. 4, Thm 8(c) | $\mu_1\in[0.118,0.55]$ | docs/THEORY.md:279 | recomputed | ok |
+| Thm 8(d) | a deficit of 9--17\% | docs/THEORY.md:298 | recomputed: 9.5% to 16.7% (checks/check_theory.py) | ok |
 | Sec. 5.1 | (100{,}000 flips) | docs/PREREGISTRATION.md:30 |  | ok |
 | Sec. 5.1 | (10{,}000 resamples) | docs/PREREGISTRATION.md:38 |  | ok |
 | Sec. 5.1 | every cell agrees within $0.004$ | docs/DECISIONS.md:516 | D30 | ok |
