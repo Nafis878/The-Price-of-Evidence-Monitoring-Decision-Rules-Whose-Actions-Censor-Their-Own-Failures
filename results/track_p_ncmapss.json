@@ -1,0 +1,25 @@
+{
+ "args": {
+  "domain": "ncmapss",
+  "seeds": "5",
+  "eps": "0.1",
+  "delta": "0.1",
+  "alpha": "0.05",
+  "margin": "None",
+  "modes": "teardown,failures,imputed,ipcw-0.1,ipcw-0.3,ipcw-strat",
+  "monitors": "claim,three-channel",
+  "proposers": "age,cbm-q10",
+  "out": "None",
+  "env_shield": "False"
+ },
+ "spec": "G (rul <= 10 -> O replace)",
+ "sizes": {
+  "n_proposal": 20,
+  "n_calibration": 25,
+  "n_pre": 20,
+  "n_post": 60,
+  "arrival": 2,
+  "m": 10,
+  "n_recal": 20
+ }
+}

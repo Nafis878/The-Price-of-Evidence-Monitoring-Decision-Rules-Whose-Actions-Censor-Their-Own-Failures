@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phmbench"
+version = "0.1.0"
+description = "Benchmark for certified, self-expiring maintenance rules on prognostics (PHM) data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyarrow>=12",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "h5py>=3.8",
+]
+
+[project.optional-dependencies]
+predict = ["lightgbm>=4.0"]
+llm = ["torch>=2.1", "transformers>=4.44", "accelerate>=0.33", "bitsandbytes>=0.43"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["phmbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::UserWarning"]

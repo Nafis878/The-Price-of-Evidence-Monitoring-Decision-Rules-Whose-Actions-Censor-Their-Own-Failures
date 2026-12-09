@@ -1,0 +1,28 @@
+{
+ "args": {
+  "domain": "cmapss",
+  "seeds": "5",
+  "eps": "0.1",
+  "delta": "0.1",
+  "alpha": "0.05",
+  "margin": "None",
+  "modes": "teardown,failures,imputed,ipcw-0.1,ipcw-0.3,ipcw-strat",
+  "monitors": "claim,betting,three-channel-b",
+  "proposers": "cbm-q10,age",
+  "out": "results\\track_p3_cmapss_long.parquet",
+  "n_post": "300",
+  "shifts": "fault-mode (FD003),none",
+  "resume": "False",
+  "env_shield": "False"
+ },
+ "spec": "G (rul <= 20 -> O replace)",
+ "sizes": {
+  "n_proposal": 30,
+  "n_calibration": 40,
+  "n_pre": 30,
+  "n_post": 300,
+  "arrival": 5,
+  "m": 20,
+  "n_recal": 30
+ }
+}

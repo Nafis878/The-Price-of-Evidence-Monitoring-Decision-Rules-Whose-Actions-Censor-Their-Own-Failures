@@ -1,0 +1,357 @@
+%%%% main.tex -- anonymous IJCAI-27 main-track submission
+%%%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\typeout{IJCAI--27 submission}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+% Official IJCAI-27 style (unmodified ijcai27.sty and named.bst from the author kit).
+\usepackage{ijcai27}
+
+\usepackage{times}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage[switch]{lineno}
+
+% Line numbers are required for submissions; comment out for the camera-ready version.
+\linenumbers
+
+\urlstyle{same}
+
+% Theorem-like environments share one counter, so numbering is global (Definition 1, ..., Proposition 9).
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Notation
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Vp}{V^{+}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+
+% Colours of the architecture figure (same hues as Figure 2).
+\definecolor{archblue}{HTML}{2A78D6}
+\definecolor{archorange}{HTML}{EB6834}
+\definecolor{archgreen}{HTML}{1BAF7A}
+\colorlet{archgray}{black!50}
+
+% PDF Info Is REQUIRED (left as in the author kit; no title or author information).
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+\title{The Price of Evidence: Monitoring Decision Rules\\ Whose Actions Censor Their Own Failures}
+
+\author{
+    Anonymous Submission
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A deployed rule that acts preventively, such as ``replace a part when its predicted remaining life drops below a margin'', removes the very failures that would show whether the rule is still safe. We call this the \emph{preventive censoring paradox}; it arises in any AI system whose actions suppress the outcome it is judged on. We prove three results. First, without exploration no monitor can detect that the rule has become unsafe. Second, evidence has a price: if evidence is bought by randomly delaying the action (an audit), any valid revocation rule must let at least $(1-r)\,\mu_1\log(1/\alpha)/\KL(\mu_1\|\eps)$ audited assets fail, and the audit rate changes only the delay, never this number. Third, a detector that averages an EWMA-GRAPA bettor and a geometric mixture e-detector on a centered inverse-propensity loss is anytime-valid and attains the bound within a factor $1.0065$ asymptotically. In pre-registered experiments the detector has the smallest worst-case competitive ratio among seven detectors, $1.65$ $[1.63, 1.68]$ against $2.22$--$24.3$, and on three run-to-failure benchmarks it makes no false revocation in 5{,}400 runs.
+\end{abstract}
+
+\begin{figure*}[t]
+    \centering
+    \input{figures/architecture.tex}
+    \caption{The teardown-free certificate lifecycle. A certified rule replaces asset $i$ at its trigger $\tau_i$, which hides the asset's end of life $T_i$. With probability $p_i$ the replacement is delayed by at most $k-1$ steps under a shield (an audit), which reveals the violation-or-near-miss indicator $V_i^{+}$ and can cost a failure. Losses are released to the detector in entry order. Dashed arrows: label-free channels cannot certify anything (Theorem~\ref{thm:imposs}); their alarm either revokes or raises the audit rate (Proposition~\ref{prop:alarm}).}
+    \label{fig:arch}
+\end{figure*}
+
+\section{Introduction}
+
+An airline replaces an engine module when its predicted remaining useful life (RUL) falls below 20 flight cycles. The rule was certified on historical run-to-failure data: at most 10\% of engines are replaced with fewer than 20 cycles left. After deployment, every engine is removed at the trigger. An engine removed with 3 cycles left and one removed with 60 leave the same record. If a new fault mode makes the predictor optimistic, margins erode and nothing is logged. On the C-MAPSS turbofan benchmark this is what happens: after a fault-mode shift a certified rule violates its margin on 22.8\% of engines, yet a monitor that sees in-service failures never revokes it in 20 runs, because only 1.0 failure per 300 engines is visible (Section~\ref{sec:real}).
+
+The cause is structural. A rule that prevents failures censors the evidence about its own safety: the better it works, the less can be learned about whether it still works. We call this the \emph{preventive censoring paradox}. It is not specific to maintenance. A clinical model that triggers early treatment hides which patients would have deteriorated; a fraud model that blocks a payment hides whether the payment was fraudulent; a moderation or credit model that rejects an item never sees its outcome. In each case the action of an AI system suppresses the outcome on which the system is judged.
+
+Partial feedback has been studied as apple tasting~\cite{helmbold2000apple} and as the selective-labels problem~\cite{lakkaraju2017selective}. Our setting differs in two ways. The object is a safety certificate that must be revoked in time, so the question is one of sequential testing, not of regret. And looking at a hidden label is dangerous: the only way to learn whether a replaced engine was about to fail is to keep some engines flying.
+
+We treat observation as part of the method. At a trigger, an \emph{audit} postpones the action by a bounded, randomized delay under a protective shield (Figure~\ref{fig:arch}). The contributions are:
+\begin{enumerate}
+    \item \textbf{Impossibility (Theorem~\ref{thm:imposs}).} Without exploration, no monitor can detect that the rule has become unsafe.
+    \item \textbf{Price of evidence (Theorem~\ref{thm:price}).} A minimax lower bound: any valid revocation rule must let at least $(1-r)\,\mu_1\log(1/\alpha)/\KL(\mu_1\|\eps)$ audited assets fail. The audit rate $p$ changes only the delay, never the price.
+    \item \textbf{A detector that attains it (Theorem~\ref{thm:attain}).} It averages two halves, an EWMA-GRAPA betting half and a geometric $\lambda$-mixture e-detector half, both on a centered inverse-propensity (IPCW) loss. It is anytime-valid by Ville's inequality and asymptotically within a factor $1/(1-\eta)\le 1.0065$ of the bound. Plain IPCW is provably inefficient (Theorem~\ref{thm:attain}(d)).
+    \item \textbf{Teardown-free certification and revocation} (Theorems~\ref{thm:valid}--\ref{thm:recert}, Proposition~\ref{prop:alarm}), and a public benchmark on C-MAPSS, N-CMAPSS and Severson batteries.
+\end{enumerate}
+
+In pre-registered experiments the detector has the smallest worst-case competitive ratio, $R=1.65$ $[1.63,1.68]$ against $2.22$--$24.3$ for six baselines, its ratio to the bound falls from $1.44$--$1.60$ at $\alpha=0.05$ to $1.17$ at $\alpha=10^{-6}$, and on real degradation data it makes $0$ false revocations in 5{,}400 runs. The components (betting, IPCW, mixtures) are standard on purpose. What is new is the impossibility result, the lower bound and the matching rate; standard parts are why the bound is tight and the method is easy to deploy. The message is that safety evidence has a minimum cost measured in failures, that this cost is known exactly, and that it can be paid optimally.
+
+\section{Problem Setup}
+\label{sec:setup}
+
+\paragraph{Assets, rules and violations.} An \emph{asset} (an engine, a battery cell, a case) has an observable process $X_1,X_2,\dots$ and a hidden end of life $T\in\{1,2,\dots\}$; $P$ denotes the joint law of $(X,T)$. A \emph{rule} $\pi$ replaces the asset at a trigger $\tau$, a stopping time of the observable history ($\tau=\infty$ if it never triggers). The safety requirement is a margin $k\ge 2$: the asset must be replaced with at least $k$ steps of life left.
+
+\begin{definition}[Violation]\label{def:viol}
+The \emph{visible failure} indicator is $F=\ind\{T\le\tau\}$ and the \emph{margin violation} is $V=\ind\{T-\tau<k\}$, so $F\le V$. The violation probability of $\pi$ under $P$ is $v_P(\pi)=P(V=1)$. A \emph{certificate} for $\pi$ is the claim $v_P(\pi)\le\eps$.
+\end{definition}
+
+A violation with $F=0$ is a late replacement: the asset survived, but with less than the required margin. It is the event the certificate is about, and it is hidden unless the asset is torn down and inspected.
+
+\paragraph{Monitoring.} Assets enter a stream in order $i=1,2,\dots$ and are independent. Before a change point $\nu$ they follow a law $P_0$; from $\nu$ on they follow $P_1$ ($\nu=\infty$ means no change). The monitor receives one observation $O_i$ per asset, released in entry order, and $\cF_i$ denotes the information in $O_1,\dots,O_i$. Entry order matters because early endings are mostly safe replacements, so completion order is not exchangeable even without a change. A \emph{revocation time} $\sigma$ is a stopping time of $(\cF_i)$. It is \emph{valid at level} $\alpha$ if $\PP(\sigma<\infty)\le\alpha$ whenever the certified claim holds throughout the stream. Without teardown, an asset replaced at its trigger yields only
+\begin{equation}
+    O_i=\bigl(X_{i,1:\tau_i\wedge T_i},\ \tau_i\wedge T_i,\ F_i\bigr).
+    \label{eq:obs}
+\end{equation}
+
+\begin{definition}[Audit, shield, near-miss]\label{def:audit}
+At a trigger with $T_i>\tau_i$, an \emph{audit} indicator $A_i\sim\mathrm{Bernoulli}(p_i)$ is drawn, where the propensity $p_i\in[p_{\min},1]$ depends only on information available at the trigger. An audited asset stays in service for at most $k-1$ more steps. A \emph{shield}, a fixed function of the observable history, replaces it at the first step $s\in(\tau_i,\tau_i+k-1]$ at which it fires. The \emph{near-miss} indicator $S_i$ equals $1$ if the shield fires at such a step with $s<T_i$. The audited quantity is $\Vp_i=V_i\vee S_i$.
+\end{definition}
+
+An audit ends in a failure inside the window ($V_i=1$), in a shield abort ($S_i=1$), or in survival to $\tau_i+k-1$, which proves $T_i-\tau_i\ge k$. It therefore reveals $\Vp_i$ exactly. The shield removes precisely the assets that are about to fail, so $V_i$ alone is not identifiable under shielded audits, while $\Vp_i\ge V_i$ is. Certificates and monitors are stated for $\Vp$; without a shield $\Vp=V$.
+
+\paragraph{Issuance.} Certificates are issued from run-to-failure calibration data by a selection-aware binomial test.
+
+\begin{proposition}[Issuance]\label{prop:issue}
+Let candidate rules $\pi_1,\dots,\pi_m$ be fixed before $n$ calibration assets, i.i.d.\ from $P$, are seen, and let $c_j$ be the number of violations of $\pi_j$ among them. Test $H_j: v_P(\pi_j)>\eps$ with the Clopper--Pearson p-value $q_j=\PP(\mathrm{Bin}(n,\eps)\le c_j)$ in a fixed order at level $\delta$, stop at the first non-rejection, and certify the last rejected rule $\hat\pi$. Then $\PP(\text{a certificate is issued and } v_P(\hat\pi)>\eps)\le\delta$.
+\end{proposition}
+
+This is fixed-sequence Learn-then-Test~\cite{angelopoulos2025learn}; certification requires $n\ge\log\delta/\log(1-\eps)$, which is 22 assets for $\eps=\delta=0.1$. The rest of the paper concerns what happens after issuance.
+
+\section{Impossibility and the Price of Evidence}
+\label{sec:price}
+
+\subsection{No Exploration, No Detection}
+
+\begin{theorem}[Impossibility without exploration]\label{thm:imposs}
+Suppose every trigger is followed by immediate replacement and there is no teardown, so that observations are given by~\eqref{eq:obs}. For every asset law $P_0$ with $T<\infty$ almost surely there is a law $P_1$ such that (i) $O$ has the same law under $P_0$ and $P_1$, and (ii) $v_{P_1}(\pi)=1$. Consequently, for every change point $\nu$ the observation stream has the same law as without a change, and every revocation time satisfies $\PP_\nu(\sigma<\infty)=\PP_\infty(\sigma<\infty)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Keep the law of the trajectory up to $\tau\wedge T$ and, on the event $\{T>\tau\}$, move all mass of $T$ to $\tau+1$. An asset with $T>\tau$ is replaced at $\tau$, so its observation is unchanged; but now $T-\tau=1<k$, so it violates the margin. Assets with $T\le\tau$ violate under both laws.
+\end{proof}
+
+If $P_0$ is safe, a monitor that is valid at level $\alpha$ revokes with probability at most $\alpha$ under $P_1$, although every asset violates the margin. The statement covers any function of the observations: failure counts, drift detectors on signatures, and labels imputed by the predictor. Imputation is blind exactly when the predictor goes stale, which is when monitoring matters. More generally, the observations identify the violation probability only up to the interval $[P(F=1),1]$ (appendix). Evidence about margins must be bought.
+
+\subsection{Buying Evidence with Audits}
+
+Under audits the monitor is fed the \emph{centered IPCW loss}
+\begin{equation}
+    L_i=\begin{cases}
+        1, & \text{if } F_i=1,\\[2pt]
+        \eps+A_i\,\dfrac{\Vp_i-\eps}{p_i}, & \text{if } F_i=0,
+    \end{cases}
+    \label{eq:loss}
+\end{equation}
+and bets on the increment $x_i=L_i-\eps$. An unaudited asset gives $x_i=0$. The plain loss $A_i\Vp_i/p_i$ instead gives $-\eps$, which we show wastes evidence (Theorem~\ref{thm:attain}(d)).
+
+\begin{theorem}[Anytime-valid revocation without teardown]\label{thm:valid}
+Let $\cG_i\supseteq\cF_{i-1}$ be the information on which the audit of asset $i$ is based; it contains the asset's own history up to $\tau_i\wedge T_i$. Assume $p_i$ is $\cG_i$-measurable and, given $\cG_i$, $A_i\sim\mathrm{Bernoulli}(p_i)$ independently of $\Vp_i$. Then:
+\begin{enumerate}
+    \item[(i)] $\E[L_i\mid\cG_i]=\E[\Vp_i\mid\cG_i]$ and $x_i\ge-\eps/p_{\min}$.
+    \item[(ii)] Under the null $H_0$: $\E[\Vp_i\mid\cG_i]\le\eps$ for all $i$, every wealth process $W_t=\prod_{i\le t}(1+\lambda_i x_i)$ with $\cF_{i-1}$-measurable bets $\lambda_i\in[0,\bar c\,p_{\min}/\eps]$, $\bar c<1$, is a non-negative supermartingale, and so is every average of such processes with total initial mass $1$. Hence $\PP(\sup_t W_t\ge 1/\alpha)\le\alpha$.
+\end{enumerate}
+\end{theorem}
+
+Part (ii) is Ville's inequality~\cite{ville1939etude}; it has no horizon and holds for any predictable propensities: constant, stratified, or raised after an alarm. After a revocation the fleet falls back to a conservative default rule and explores a random fraction of assets beyond it, and a new rule is certified from what exploration reveals.
+
+\begin{theorem}[Teardown-free recertification]\label{thm:recert}
+Let explored asset $j$ be observed until $C_j$, the time of its replacement or failure. For a candidate $\pi'$ with trigger $\tau'_j$ set $U_j=V_j(\pi')$ if the asset failed in service, $U_j=0$ if it did not fail and $\tau'_j+k-1\le C_j$, and $U_j=1$ otherwise. Then $U_j\ge V_j(\pi')$. If the $n$ explored assets are i.i.d.\ from $P_1$ and selected independently of their trajectories, Proposition~\ref{prop:issue} applied to $\sum_j U_j$ certifies $\hat\pi$ with $\PP(\text{issued and } v_{P_1}(\hat\pi)>\eps)\le\delta$.
+\end{theorem}
+
+Rules that trigger at least $k-1$ steps before the explored ends are fully observed, so conservative rules are always certifiable. Aggressive rules need longer exploration.
+
+\subsection{The Price of Evidence}
+
+Audits put assets at risk. Let the shield have recall $r$: an audited violator is caught with probability $r$ and fails in service otherwise. Let $N_\sigma$ be the number of audits and $\Phi_\sigma$ the number of audit-induced failures up to the revocation time $\sigma$, and let $\KL(a\|b)=a\log\frac ab+(1-a)\log\frac{1-a}{1-b}$.
+
+\begin{theorem}[Price of evidence]\label{thm:price}
+Fix $0<\eps<\mu_1<1$ and $r\in[0,1)$. There are asset laws $P_0$ with $\E[\Vp]=\eps$ and $P_1$ with $\E[\Vp]=\mu_1$, equal on every unaudited observation, such that for every audit allocation that depends only on what is observed before the audit and on independent randomization, and every revocation time with $\PP_0(\sigma<\infty)\le\alpha$ and $\PP_1(\sigma<\infty)=1$,
+\begin{align}
+    \E_1[N_\sigma] &\ \ge\ \frac{\log(1/\alpha)}{\KL(\mu_1\|\eps)}, \label{eq:audits}\\
+    \E_1[\Phi_\sigma] &\ \ge\ (1-r)\,\mu_1\,\frac{\log(1/\alpha)}{\KL(\mu_1\|\eps)}. \label{eq:price}
+\end{align}
+The bounds do not depend on the propensities.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Apply the construction of Theorem~\ref{thm:imposs}: under $P_j$ each asset draws $\Vp\sim\mathrm{Bernoulli}(m_j)$ independently of everything observed before an audit, with $m_0=\eps$ and $m_1=\mu_1$. Unaudited observations carry no information, so the log-likelihood ratio of the stream is a sum over audited assets,
+\[
+    \Lambda_t=\sum_{i\le t}A_i\,\ell(\Vp_i),\quad \ell(1)=\log\frac{\mu_1}{\eps},\ \ \ell(0)=\log\frac{1-\mu_1}{1-\eps}.
+\]
+A change of measure and Jensen's inequality give
+\[
+    \alpha\ \ge\ \PP_0(\sigma<\infty)=\E_1\bigl[e^{-\Lambda_\sigma}\bigr]\ \ge\ e^{-\E_1[\Lambda_\sigma]} .
+\]
+Since $A_i$ is decided before $\Vp_i$ is seen, Wald's identity~\cite{wald1945sequential} yields $\E_1[\Lambda_\sigma]=\E_1[N_\sigma]\,\KL(\mu_1\|\eps)$ and $\E_1[\Phi_\sigma]=(1-r)\,\mu_1\,\E_1[N_\sigma]$.
+\end{proof}
+
+The first inequality is the classical sample-size bound of sequential testing. What the theorem adds is that under self-censoring only audits carry information, and that each audit costs $(1-r)\mu_1$ failures in expectation whatever the schedule. Three consequences follow. First, \emph{$p$ sets the delay, not the price}: the expected number of assets until revocation is at least $\E_1[N_\sigma]/p_{\max}$, so a higher audit rate buys time, never safety. Second, the price falls only through the shield's miss rate $1-r$; but a shield that stays sharp after a shift is itself a valid post-shift predictor, so $r$ is small exactly when the predictor is stale. Third, the price is large near the boundary: for $\eps=0.1$ and $\alpha=0.05$ it is $8.1$ failures at $\mu_1=0.25$ and $3.9$ at $\mu_1=0.4$. Two extensions are proved in the appendix. If audits target a stratum with post-change rate $\mu_1(x)$, the bound holds with $\inf_x\mu_1(x)/\KL(\mu_1(x)\|\eps)$; this ratio decreases in $\mu_1$, so targeting borderline assets raises the price. If the change occurs at an unknown time, \eqref{eq:price} holds for the post-change failures conditionally on no earlier revocation.
+
+\section{Attaining the Price}
+\label{sec:detector}
+
+\paragraph{The detector.} Let $\lambda_{\max}=\bar c\,p_{\min}/\eps$ with $\bar c=\tfrac12$. The first half is a betting wealth with an exponentially weighted growth-rate-optimal bet (GRAPA, \citeauthor{waudby2024estimating}~\shortcite{waudby2024estimating}):
+\begin{align}
+    E_t&=\prod_{i\le t}(1+\lambda_i x_i), \label{eq:ewma}\\
+    \lambda_i&=\operatorname*{arg\,max}_{\lambda\in[0,\lambda_{\max}]}\ \sum_{j<i}\gamma^{\,i-1-j}\log(1+\lambda x_j), \notag
+\end{align}
+with $\gamma=2^{-1/20}$, a half-life of 20 assets. The second half is a mixture e-detector~\cite{shin2024edetectors} over a geometric grid of $K=20$ bets $\lambda^{(k)}=(p_{\min}/\eps)\,g_k$, $g_k=0.02\cdot 25^{(k-1)/(K-1)}$, and over all start times:
+\begin{align}
+    G_t&=\frac1K\sum_{k=1}^{K}S_t^{k}, \label{eq:mix}\\
+    S_t^{k}&=\sum_{j\le t}w_j\prod_{i=j}^{t}\bigl(1+\lambda^{(k)}x_i\bigr)+\sum_{j>t}w_j, \notag
+\end{align}
+with start weights $w_j=c_w/((j+1)\log^2(j+1))$ normalized to $\sum_j w_j=1$. The detector is
+\begin{equation}
+    M_t=\tfrac12E_t+\tfrac12G_t,\qquad \sigma=\inf\{t:\ M_t\ge 1/\alpha\}.
+    \label{eq:detector}
+\end{equation}
+The first sum in $S^k_t$, call it $B^k_t$, obeys $B^k_t=(B^k_{t-1}+w_t)(1+\lambda^{(k)}x_t)$, so an update costs $O(K)$. The halves are fixed at $\tfrac12$ and nothing is tuned.
+
+\begin{theorem}[Attaining the price]\label{thm:attain}
+The detector~\eqref{eq:detector} has the following properties.
+\begin{enumerate}
+    \item[(a)] \emph{Validity.} Under $H_0$ of Theorem~\ref{thm:valid}, $M$ is a non-negative supermartingale with $M_0=1$, so $\PP(\sigma<\infty)\le\alpha$ for any predictable propensities.
+    \item[(b)] \emph{Kelly identity.} For constant $p$ and $\Vp_i$ i.i.d.\ with mean $\mu_1\le\eps+\bar c(1-\eps)$, the growth-optimal bet is $\lambda^{*}=p\,b^{*}$ with $b^{*}=(\mu_1-\eps)/(\eps(1-\eps))$, and on an audited asset
+    \[
+        1+\lambda^{*}x_i=\Bigl(\frac{\mu_1}{\eps}\Bigr)^{\Vp_i}\Bigl(\frac{1-\mu_1}{1-\eps}\Bigr)^{1-\Vp_i},
+    \]
+    the likelihood ratio of Theorem~\ref{thm:price}. The optimal growth rate is $\KL(\mu_1\|\eps)$ per audit.
+    \item[(c)] \emph{Attainment.} If moreover all assets are post-change and $b^{*}\eps\in[0.02,\bar c]$, that is $\mu_1\in[0.118,0.55]$ for $\eps=0.1$, then
+    \[
+        \E_1[N_\sigma]\ \le\ \frac{\log(1/\alpha)+C_\eps}{(1-\eta)\,\KL(\mu_1\|\eps)},
+    \]
+    where $C_\eps=\log(2K/w_1)+\log(1+\bar c\,(1-\eps)/\eps)$ and $\eta$ is the largest relative growth loss of the grid; for $\eps=0.1$, $C_\eps\approx6.1$ nats and $\eta\le0.0065$. Hence $\E_1[\Phi_\sigma]$ divided by the bound~\eqref{eq:price} tends to $1/(1-\eta)\le1.0065$ as $\alpha\to0$.
+    \item[(d)] \emph{Plain IPCW is inefficient.} In the setting of (b), any betting wealth on the plain loss $A_i\Vp_i/p-\eps$ grows at most $\KL(p\mu_1\|p\eps)<p\,\KL(\mu_1\|\eps)$ per asset: a deficit of 9--17\% for $\eps=0.1$, $p\in[0.1,0.3]$ and $\mu_1\in[0.2,0.4]$.
+    \item[(e)] \emph{Two halves.} $M_t\ge\tfrac12\max(E_t,G_t)$, so $M$ loses at most $\log 2$ nats to the better half. After a change at $\nu$, the best term of $G$ pays $\log(1/w_\nu)=\log\nu+2\log\log\nu+O(1)$ nats.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) $E$ and each fixed-start, fixed-bet product are supermartingales by Theorem~\ref{thm:valid}; $M$ averages them with total mass $1$. (b) Solve the first-order condition of $\mu_1\log(1+b(1-\eps))+(1-\mu_1)\log(1-b\eps)$. (c) Bound $M_t$ below by one term, $\tfrac12\cdot\tfrac1K\cdot w_1$ times the wealth of the grid bet closest to $\lambda^{*}$. Its logarithm is a random walk over audits with drift at least $(1-\eta)\KL(\mu_1\|\eps)$ and bounded increments; Wald's identity at the first passage of $\log(2K/(\alpha w_1))$ gives the bound. (d) The plain bet depends on the data only through $A_i\Vp_i\sim\mathrm{Bernoulli}(p\mu_1)$, whose null is $\mathrm{Bernoulli}(p\eps)$; the inequality is the data-processing inequality, strict because the audit indicator is discarded.
+\end{proof}
+
+The constant $\log(2K/w_1)\approx4.4$ nats is the whole cost of not knowing $\mu_1$; no regret bound is needed. For a change at $\nu$ the same bound holds with $w_\nu$ in place of $w_1$, whatever the pre-change stream (appendix). Attainment is proved through the mixture half; for the EWMA half we prove validity only, and its benefit at early changes is empirical. Part (e) explains why no single detector wins every regime. The EWMA half forgets the pre-change past within a few half-lives and is strong for early and moderate changes, at the cost of a noisier bet. The mixture half has no plug-in lag, but anytime validity forces $\sum_j w_j\le1$, so a late change costs about $\log\nu$ nats. A detector that is only required to be valid within a horizon $H$, such as Shiryaev--Roberts or CUSUM~\cite{page1954continuous,lorden1971procedures}, may use weights $1/H$ and pay $\log H$ for any $\nu\le H$; it therefore wins at very late changes. This is the price of anytime validity, and our horizon-$H$ variant ($w_j=1/H$) pays the same.
+
+\paragraph{Label-free channels.} Signature-based conformal martingales~\cite{vovk2003testing,prinster2025watch} see no outcome, so by Theorem~\ref{thm:imposs} they cannot certify the claim. They can direct where evidence is bought.
+
+\begin{proposition}[Revoke or verify on alarm]\label{prop:alarm}
+Let a label-free channel raise an alarm at a stopping time of the observed history, with false-alarm probability at most $\alpha_2$ when the stream is exchangeable with calibration. (a) \emph{Revoke-on-alarm}, combined with the claim channel at level $\alpha_1$, revokes falsely with probability at most $\alpha_1+\alpha_2$ and at zero failure cost, but it also revokes on harmless drift. (b) \emph{Verify-on-alarm} raises the propensity of later triggers to $p_{\mathrm{alarm}}$; propensities stay predictable, so by Theorem~\ref{thm:valid} the claim channel alone revokes at the full level $\alpha$, never on harmless drift unless the claim test rejects, at the price of Theorem~\ref{thm:price} paid after the alarm.
+\end{proposition}
+
+Neither policy dominates: (a) is better when shifts are harmful, (b) when drift is frequent and mostly benign.
+
+\begin{figure*}[t]
+    \centering
+    % Same data and plotting logic as results/final2/price_of_evidence.pdf, re-drawn at print size by
+    % figures/relayout_fig1.py. To use the original file instead: figures/price_of_evidence.pdf
+    \includegraphics[width=\textwidth]{figures/price_of_evidence_7in.pdf}
+    \caption{Price of evidence in simulation ($\eps=0.1$, $\alpha=0.05$, no shield, 1{,}000 paired replicates per point). (a) Mean failures before revocation of our detector for three audit rates, against the bound of Theorem~\ref{thm:price}. (b) Detectors at $p=0.3$; the oracle SPRT knows $\mu_1$. (c) Median number of assets until revocation. (d) Ratio of mean failures to the bound as $\alpha$ decreases, at $\mu_1=0.25$ and $p=0.3$.}
+    \label{fig:price}
+\end{figure*}
+
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Pre-registered Protocol}
+
+Hypotheses, test families and analysis code were fixed in a timestamped pre-registration before any final run finished (appendix). All comparisons are paired: in simulation by common random numbers (replicate $r$ of a cell is one stream seen by every detector), on real data by seed (a seed fixes the data split and the predictor). Tests are sign-flip permutation tests (100{,}000 flips) or paired bootstraps (10{,}000 resamples), with Holm correction~\cite{holm1979simple} at family-wise error rate $0.05$ within each family; every effect is reported with a 95\% confidence interval, and every cell is reported whatever its outcome.
+
+The detector was revised once. The first registered design, a GRAPA mixture, lost to stronger baselines in some pilot cells. The design of Section~\ref{sec:detector} was chosen in pilots on separate seeds and registered, with the primary claim F5a, in a timestamped amendment before any confirmatory run. All results below come from fresh seeds; the superseded design appears only as an ablation. The real-data hypotheses H1 and H2 were registered blind for the first design and re-run unchanged with the final detector; every cell agrees within $0.004$.
+
+\subsection{Simulations: the Controlled Test of the Theory}
+\label{sec:sim}
+
+\paragraph{Setup.} Post-change assets violate with probability $\mu_1$, each is audited with probability $p$, and an audited violator fails ($r=0$); $\eps=0.1$ and $\alpha=0.05$. There are 17 scenarios: an immediate change with $\mu_1\in\{0.15,0.2,0.25,0.3,0.4,0.5\}$ and $p\in\{0.1,0.3\}$, and a late change at $\nu\in\{0,100,500,2000,8000\}$ from $\mu_0=0.05$ to $\mu_1=0.25$ at $p=0.3$, with 1{,}000 replicates each.
+
+\paragraph{Baselines.} Six published detectors read the same audits: ONS betting~\cite{cutkosky2018black}, a mixture e-process~\cite{ramdas2023game}, Shiryaev--Roberts e-detectors on the centered and on the plain loss~\cite{shin2024edetectors}, GRAPA betting on the plain IPCW loss, and a Bernoulli GLR-CUSUM whose threshold is calibrated by Monte Carlo so that it alarms within $H=10{,}000$ assets with probability at most $\alpha$. An oracle CUSUM that knows $\mu_1$ is a reference only. The plain-IPCW baseline uses GRAPA because our grid is mis-scaled for the uncentered loss.
+
+\paragraph{The price is real and $p$ does not change it.} In Figure~\ref{fig:price}(a) the failures paid by our detector coincide for $p=0.1$, $0.3$ and $1$: at $\mu_1=0.25$ they are $12.0$, $11.7$ and $11.5$, while the median delay in panel (c) is $391$, $126$ and $38$ assets. The mean failures of every detector, the oracle included, lie above the bound.
+
+\paragraph{F5a: uniform near-optimality (primary).} For a detector $D$, the competitive ratio $R(D)$ is the maximum over the 17 cells of its mean failures divided by the smallest mean among all non-oracle detectors in that cell. Table~\ref{tab:f5a} shows that ours has the smallest worst-case ratio, $R=1.65$ $[1.63,1.68]$, against $2.22$--$24.3$ for the baselines. All six differences are significant (paired bootstrap, Holm $p=6\times10^{-4}$ each). The horizon variant has $R=1.628$ under the weaker horizon-$H$ guarantee. The claim is uniform near-optimality, not that the detector is best in every cell.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \input{tables/tab_f5a.tex}
+    \caption{F5a (primary) and F5b: worst-case competitive ratio $R$ over 17 change scenarios (1{,}000 replicates paired by common random numbers; lower is better; $1$ means best in every cell). Differences: paired bootstrap with 10{,}000 resamples; Holm-corrected $p=6.0\times10^{-4}$ for each of the six baselines. W\,/\,T\,/\,L: cells in which ours has significantly fewer, indistinguishable, or significantly more failures than the baseline (two-sided sign-flip test, Holm over all 102 tests).}
+    \label{tab:f5a}
+\end{table*}
+
+\paragraph{F5b: per-cell comparisons.} Of 102 cell-by-baseline tests, ours wins 78, ties 9 and loses 15. The losses are the ones Theorem~\ref{thm:attain}(e) predicts. Nine are to the linear mixture e-process on immediate changes with $\mu_1\ge0.25$, where ours pays 3--27\% more failures; on late changes that detector pays $1.4$ to $12$ times more than ours as $\nu$ grows from $100$ to $8{,}000$. Five are to horizon-$H$ detectors at $\nu\ge2000$, where ours pays 17\% more at $\nu=2000$ and 7--65\% more at $\nu=8000$; there our horizon-$H$ variant pays $23.2$ and $25.3$ failures against $23.7$ and $23.9$ for the best of them. One is to ONS at $\nu=100$ (14\% more). Against plain IPCW ours wins all 17 cells.
+
+\paragraph{F3: the gap closes.} As $\alpha$ decreases from $0.05$ to $10^{-6}$, the ratio of mean failures to the bound falls from $1.44$ to $1.17$ at $\mu_1=0.25$ and from $1.60$ to $1.17$ at $\mu_1=0.4$ (differences $-0.28$ $[-0.33,-0.23]$ and $-0.43$ $[-0.47,-0.39]$; bootstrap, Holm $p=2\times10^{-4}$; Figure~\ref{fig:price}(d)). Part of the gap at practical $\alpha$ is unavoidable: the oracle SPRT is at $1.12$ and $1.26$ for $\alpha=0.05$. An aGRAPA plug-in, whose bet is a second-order approximation, stays at $1.59$ and $1.87$ for $\alpha=10^{-6}$.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \input{tables/tab_h2.tex}
+    \caption{H2 on real degradation data: margin-violation rate of centered audits ($p=0.3$) against the two teardown-free baselines, in the four harmful cells (20 seeds each), under the betting monitor. Differences are paired by seed (95\% bootstrap CI); $p_{\mathrm{Holm}}$ is a one-sided sign-flip permutation test with Holm correction over all eight tests; $^{*}$ and bold mark significance at family-wise level $0.05$. Teardown is the oracle that sees every margin. CBM: predictor-threshold rule.}
+    \label{tab:h2}
+\end{table*}
+
+\subsection{Real-Data Benchmark}
+\label{sec:real}
+
+\paragraph{Setup.} The benchmark replays real run-to-failure trajectories: C-MAPSS turbofans~\cite{saxena2008damage}, N-CMAPSS turbofans under recorded flight profiles~\cite{ariaschao2021aircraft}, and fast-charging battery cells~\cite{severson2019data}. Trajectories are real; audit decisions are simulated, which is possible because each asset's full life is recorded. A scenario certifies a rule on one population and then streams 300 (C-MAPSS) or 150 assets from a shifted one: a new fault mode, new operating conditions, or a shorter-lived batch. Margins are $k=20$ cycles, $10$ flights and $100$ cycles. Rules are either age thresholds or thresholds on the lower quantile of a gradient-boosted RUL predictor (CBM). We compare five ways of observing outcomes: a teardown oracle, failures only, labels imputed by the predictor, centered audits at $p=0.3$, and audits concentrated on borderline assets. With $\eps=\delta=0.1$, $\alpha=0.05$ and 20 seeds per shift there are 5{,}400 runs.
+
+\paragraph{H1: validity.} A false revocation is a revocation before the change point. No run contains one: $0$ of 5{,}400 (one-sided 95\% Clopper--Pearson~\cite{clopper1934use} upper bound $0.0006$), and $0$ of 1{,}800 runs on the no-shift control contain a revocation of any kind. Runs that share a seed share data; with the 180 distinct scenarios as the unit the bound is $0.017$, still below $\alpha$.
+
+\paragraph{H2: audits against teardown-free baselines.} Harmful cells were selected from the failures-only rows before looking at audits. Five of the eight tests are significant after Holm correction (Table~\ref{tab:h2}). On C-MAPSS, failures-only and imputation leave the violation rate at $.228$ and never revoke; audits bring it to $.095$, indistinguishable from the teardown oracle ($+.008$ $[-.013,.030]$). The three non-significant tests are scope conditions that the theory predicts. On Severson batteries imputation beats audits ($.202$ against $.233$): the capacity predictor stays valid under this shift, and by the construction of Theorem~\ref{thm:imposs} imputation is safe exactly when it does. On N-CMAPSS with the CBM rule the effect is small ($-.013$, Holm $p=.18$) in a cell that is barely above the harmfulness threshold ($.136$).
+
+\paragraph{The price is paid.} Audits cost failures wherever they revoke, as Theorem~\ref{thm:price} requires: $9.1$ $[7.05,11.00]$ per run on C-MAPSS and $4.9$, $7.15$ and $5.4$ in the other harmful cells. Audits on borderline assets cost more and gain nothing (C-MAPSS: $16.8$ failures; Severson: violation rate $+.103$ $[.081,.126]$), as the stratified bound predicts.
+
+\paragraph{Label-free channels (secondary).} Revoke-on-alarm lowers the C-MAPSS violation rate from $.095$ to $.036$ at $2.55$ instead of $9.1$ failures, but on Severson it needlessly revokes a CBM rule that had stayed safe ($.131$ against $.056$); verify-on-alarm avoids this ($.057$). Neither dominates, as Proposition~\ref{prop:alarm} states. These comparisons are reported with confidence intervals in the appendix and are not tested.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Partial feedback.} In apple tasting the label is seen only when the learner acts, and the object is a mistake bound~\cite{helmbold2000apple,raman2023apple}. Ours is the mirror image: the label is seen only when the action is withheld, each look can cost a failure, and the bound counts failures to detection, a testing quantity. Selective labels~\cite{lakkaraju2017selective} and off-policy evaluation~\cite{dudik2011doubly} correct for such missingness by inverse weighting; IPCW does so for censoring~\cite{robins1992recovery}. Here the weights enter a sequential test, and the cost of each observation is part of the problem.
+
+\paragraph{Testing by betting.} Anytime-valid inference builds tests from betting wealth~\cite{shafer2019game,shafer2021testing,ramdas2023game}; GRAPA and aGRAPA bets are due to \citeauthor{waudby2024estimating}~\shortcite{waudby2024estimating} and ONS betting to \citeauthor{cutkosky2018black}~\shortcite{cutkosky2018black}. E-detectors~\cite{shin2024edetectors} extend Shiryaev--Roberts and CUSUM change detection~\cite{page1954continuous,lorden1971procedures} to composite nulls. We use these tools unchanged; the lower bound and the matching constant for self-censored outcomes are new.
+
+\paragraph{Monitoring deployed models.} Risk tracking~\cite{podkopaev2022tracking} and selective acting~\cite{khosravi2026selective} assume that losses arrive when the model acts; weighted-conformal martingales~\cite{prinster2025watch} and conformal policy control~\cite{prinster2026policy} are label-free or offline. Anytime-valid inference under outcome delay~\cite{lindon2026design} is the closest statistical relative of audits, without a safety cost per observation. Survival methods handle censoring that is exogenous~\cite{davidov2025conformalized,terschure2020anytime}; ours is caused by the policy under test.
+
+\paragraph{Runtime monitoring of certificates.} The closest work monitors supermartingale certificates of a stochastic system along its trajectory and raises an alarm once there is statistical evidence of a violation~\cite{giacobbe2026runtime}. There the outcomes are observed. We handle outcomes that are censored by the certified rule's own actions, and we prove a lower bound on the failure cost of any monitor.
+
+\paragraph{Prognostics.} RUL benchmarks score predictors on fixed splits~\cite{saxena2008damage,ariaschao2021aircraft,severson2019data}. We score the certificate lifecycle of the decision rule built on a predictor.
+
+\section{Limitations and Scope}
+\label{sec:limits}
+
+The results hold under conditions that the theory states.
+
+\emph{Audits are a design choice.} The operator must be able to delay an action for $k-1$ steps under a shield. The theory covers any predictable audit policy. Simulated audits are the controlled test of the theory; the benchmark uses real degradation trajectories with simulated audit decisions and tests the pipeline end to end. Field audits remain to be run.
+
+\emph{Independence.} Assets are independent and identically distributed within a regime, in entry order, and the rule and predictor are frozen while a certificate is active. Fleet-level coupling is out of scope.
+
+\emph{Attainment range.} Theorem~\ref{thm:attain}(c) assumes a constant audit rate and $\mu_1\in[0.118,0.55]$ for $\eps=0.1$; outside it the detector stays valid but the constant is not guaranteed.
+
+\emph{Anytime validity has a price.} At very late changes horizon-$H$ detectors pay fewer failures (Section~\ref{sec:sim}); an operator who accepts a horizon should use the horizon variant.
+
+\emph{When audits are not needed.} If the predictor remains valid after the shift, imputation is safe and cheaper (Severson). If margins are thin, violations surface as visible failures and a failures-only monitor suffices, at the price of those failures. Audits matter when the predictor is stale and margins are wide.
+
+\emph{Benchmark size.} The post-shift pools hold 100, 25 and 43 units; longer streams resample them, so seeds vary the split and the order, not the population.
+
+\emph{Recertification.} Theorem~\ref{thm:recert} needs explored assets chosen independently of their outcomes, whereas the benchmark forms batches in order of completion (appendix); streams must also be long enough for exploration to finish, which was not the case on N-CMAPSS.
+
+\section{Conclusion}
+
+An AI system that acts to prevent an outcome destroys the evidence about whether it still should. Without exploration this is fatal for monitoring. With randomized, bounded audits it is not: the evidence has a price in failures, $(1-r)\,\mu_1\log(1/\alpha)/\KL(\mu_1\|\eps)$, which no audit schedule lowers, and a simple average of two standard betting detectors pays it almost exactly. Code, data manifests and the pre-registration will be released; an anonymized repository will be provided.
+
+\section*{Ethical Statement}
+
+An audit deliberately exposes an asset to a bounded risk of failure in order to protect the rest of the fleet. In domains where the asset is a person, audits need informed consent and independent oversight, and the lower bound quantifies a cost that such oversight must weigh; it is not an argument for exploration in itself.
+
+\bibliographystyle{named}
+\bibliography{refs}
+
+\end{document}

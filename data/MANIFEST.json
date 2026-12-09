@@ -1,0 +1,428 @@
+{
+  "done": {
+    "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download": true,
+    "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download": true,
+    "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download": true,
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_test_data.zip": true,
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_training_data.zip": true,
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_validation_data.zip": true,
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS01-005.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS02-006.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS03-012.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS04.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS05.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS06.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS07.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS08a-009.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS08c-008.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS08d-010.h5": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_Example_data_loading_and_exploration.ipynb": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#Run_to_Failure_Simulation_Under_Real_Flight_Conditions_Dataset.pdf": true,
+    "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip": true
+  },
+  "excluded": {
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip#N-CMAPSS_DS08d-010.h5": "corrupt in source archive (truncated by 32 bytes; root group unreadable)"
+  },
+  "files": {
+    "battery_severson/batch_2017-05-12_cells.parquet": {
+      "bytes": 5652,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+      "sha256": "1838e3ae239a3ee29ee307e500d502cbe5c2a8c5760ecb862278dd4a1e9253d8"
+    },
+    "battery_severson/batch_2017-05-12_curves.npz": {
+      "bytes": 25402972,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+      "sha256": "dadde6564b11de922273383c43491893852b30f69cd6fde9bee47cd4569755c1"
+    },
+    "battery_severson/batch_2017-05-12_summary.parquet": {
+      "bytes": 1364526,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+      "sha256": "b92aa10fd5ae0d3ef03692b64c7ebaac362bf2b6c0dd3ff0a197cb49905bdc48"
+    },
+    "battery_severson/batch_2017-06-30_cells.parquet": {
+      "bytes": 5815,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+      "sha256": "c5dfca78f1a532bc0a248cfaa537f382e4c0c7b090e8c41abb95514099d3c2d3"
+    },
+    "battery_severson/batch_2017-06-30_curves.npz": {
+      "bytes": 16458512,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+      "sha256": "8710cfa8a2ae4679f34b5bd512b4ed35a1dc89652752dc7e2273e3f9cd5cf97d"
+    },
+    "battery_severson/batch_2017-06-30_summary.parquet": {
+      "bytes": 892500,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+      "sha256": "11c426851e274aa4a113362ca078754ff1fe8d8f53c0ed4101853aba433e4d0d"
+    },
+    "battery_severson/batch_2018-04-12_cells.parquet": {
+      "bytes": 5714,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+      "sha256": "10245a6f95b4011eb21c2945fa96ec87adeb23dccc1a70361ba2f9d94a422a2c"
+    },
+    "battery_severson/batch_2018-04-12_curves.npz": {
+      "bytes": 33738587,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+      "sha256": "9ae26f181f0ff541c613463be4e79b60c50036aff17b67b3bec10079badae937"
+    },
+    "battery_severson/batch_2018-04-12_summary.parquet": {
+      "bytes": 1744929,
+      "derived_from": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+      "sha256": "e4ed641674b53861f1de3671502bfb28becfeaedc50fb14d79a929c07a8dd187"
+    },
+    "cmapss/Damage Propagation Modeling.pdf": {
+      "bytes": 434158,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "e7aaef80c177333f400a4c1099fe76e67d244569b9397c937ec4cd3ed5b44a27"
+    },
+    "cmapss/RUL_FD001.txt": {
+      "bytes": 429,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+    },
+    "cmapss/RUL_FD002.txt": {
+      "bytes": 1110,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+    },
+    "cmapss/RUL_FD003.txt": {
+      "bytes": 428,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "df1e0566306b174a2de41c67a3e7a51877889598b78643fc3e5685259091b7cb"
+    },
+    "cmapss/RUL_FD004.txt": {
+      "bytes": 1084,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+    },
+    "cmapss/readme.txt": {
+      "bytes": 2442,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "4f5270554b775c67e73aff383c5436fd329d6e4cc3d3a116913276fae511269b"
+    },
+    "cmapss/test_FD001.txt": {
+      "bytes": 2228855,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851"
+    },
+    "cmapss/test_FD002.txt": {
+      "bytes": 5734587,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02"
+    },
+    "cmapss/test_FD003.txt": {
+      "bytes": 2826651,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "299babd63c8d987cef079c4a425429f33b3a34797d803bbe2ad48c29dbd0d790"
+    },
+    "cmapss/test_FD004.txt": {
+      "bytes": 6957759,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5"
+    },
+    "cmapss/train_FD001.txt": {
+      "bytes": 3515356,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+    },
+    "cmapss/train_FD002.txt": {
+      "bytes": 9082480,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f"
+    },
+    "cmapss/train_FD003.txt": {
+      "bytes": 4213862,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2"
+    },
+    "cmapss/train_FD004.txt": {
+      "bytes": 10350705,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+    },
+    "ncmapss/N-CMAPSS_DS01-005_dev_flights.parquet": {
+      "bytes": 536515,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "f43f1ebb91346cb1fcdb852d4d55d94baa4468640958a87b2fcb898b55317cd1"
+    },
+    "ncmapss/N-CMAPSS_DS01-005_dev_ts10s.parquet": {
+      "bytes": 76726033,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "e9584694adcd8cee6ff7d4c321551240aeac84bb7c1e3fc033dbdfe9674a1409"
+    },
+    "ncmapss/N-CMAPSS_DS01-005_test_flights.parquet": {
+      "bytes": 358040,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "3b995583a5f63d6d6be1f4ac305e88c59e52996b2a665d987f6c13ab70c29af3"
+    },
+    "ncmapss/N-CMAPSS_DS01-005_test_ts10s.parquet": {
+      "bytes": 42492380,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "f63253f8f751258c27f93f9db307b2d38c5d77cc233b13f679b9a0d141e7a0c6"
+    },
+    "ncmapss/N-CMAPSS_DS02-006_dev_flights.parquet": {
+      "bytes": 486976,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "07e18d6279762f11d202ae62d622934bc2c58ecbd9e73ca532c9f906c2f61fba"
+    },
+    "ncmapss/N-CMAPSS_DS02-006_dev_ts10s.parquet": {
+      "bytes": 82616390,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "c298cf04bc96bdc94ae553a67fe80598261cb906422bddaa76e67d9dbb0c91fb"
+    },
+    "ncmapss/N-CMAPSS_DS02-006_test_flights.parquet": {
+      "bytes": 253981,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "4bfb577a41088435ef79516f2f8ea0bc1bd4d1f83bfc4f062a0fcbcf88ef36fe"
+    },
+    "ncmapss/N-CMAPSS_DS02-006_test_ts10s.parquet": {
+      "bytes": 19346013,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "a145f482d266f086c3653cc8c8e09365290f981aa48f1e9bb58b5ddac8604311"
+    },
+    "ncmapss/N-CMAPSS_DS03-012_dev_flights.parquet": {
+      "bytes": 689303,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "cf28cfd8351b215041e8e623cf1d852338a305530e44cbe978b2febb4165e93a"
+    },
+    "ncmapss/N-CMAPSS_DS03-012_dev_ts10s.parquet": {
+      "bytes": 86805335,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "090ee4aeb264d6c5a62294ddf30ca20f4c7e2bcde2746de43782e9d8dc2c3039"
+    },
+    "ncmapss/N-CMAPSS_DS03-012_test_flights.parquet": {
+      "bytes": 475077,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "3bebac6646cfd1deb475adc8bf55cac9114c6753416dd4c76dde148badb8e888"
+    },
+    "ncmapss/N-CMAPSS_DS03-012_test_ts10s.parquet": {
+      "bytes": 66427109,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "ed181541f7af922cfe3be08a23affd91c1a863c7f49e4c047418aa3616499c98"
+    },
+    "ncmapss/N-CMAPSS_DS04_dev_flights.parquet": {
+      "bytes": 530303,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "0b626195a39394c7812f8c885a1bc41aabc52b244a2c015e6a8e56bb81e73b92"
+    },
+    "ncmapss/N-CMAPSS_DS04_dev_ts10s.parquet": {
+      "bytes": 101867092,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "245e06e441617826c881027e7ce2c421bc38d037eaf82cec67d33b4122da3295"
+    },
+    "ncmapss/N-CMAPSS_DS04_test_flights.parquet": {
+      "bytes": 373288,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "a6a7bf0b9ec2f503595b58587baa1d99a9e9e1f633ae5a01a3ac0012752c3c12"
+    },
+    "ncmapss/N-CMAPSS_DS04_test_ts10s.parquet": {
+      "bytes": 57371038,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "a254844860d8a56190e9ab42ffeaf1ef38de44bdbe411e499fe28a9746bd16de"
+    },
+    "ncmapss/N-CMAPSS_DS05_dev_flights.parquet": {
+      "bytes": 503512,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "8a89fe4cc597066ef9eb602329daf333e18c680689d9d35fd57d9ac7b7740c9c"
+    },
+    "ncmapss/N-CMAPSS_DS05_dev_ts10s.parquet": {
+      "bytes": 67859847,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "bc547e09ee569dffa61efbbefd2ad69a4f21b9c3020c73d4b63c50f0b6642a54"
+    },
+    "ncmapss/N-CMAPSS_DS05_test_flights.parquet": {
+      "bytes": 351563,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "1e03c8be59de9471126d887fbf24dbc6ee63c871ff1ed1d7f94b2f9b1bb11cfb"
+    },
+    "ncmapss/N-CMAPSS_DS05_test_ts10s.parquet": {
+      "bytes": 39752821,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "dcd28b81d902fa167e32970ef7b42ed523bda14b936fee5d421f088e1e281b06"
+    },
+    "ncmapss/N-CMAPSS_DS06_dev_flights.parquet": {
+      "bytes": 500294,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "5b916c9a6dccc4f733fc699289a600d2097c73bd2bfe0edf651775333dee056b"
+    },
+    "ncmapss/N-CMAPSS_DS06_dev_ts10s.parquet": {
+      "bytes": 66470400,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "cc44067746abf8a1c4badd2972026fbce8a74439eb4f224ea5ac8575e5d3e7cc"
+    },
+    "ncmapss/N-CMAPSS_DS06_test_flights.parquet": {
+      "bytes": 351771,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "56515423853663b2848b417d432303c9cf5ee969ebc6b74c6cd182275dd3a017"
+    },
+    "ncmapss/N-CMAPSS_DS06_test_ts10s.parquet": {
+      "bytes": 39114145,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "74359c82a6381a9c3a7fb92952b2973f611d091147c0ca67c7a845ddf5aac651"
+    },
+    "ncmapss/N-CMAPSS_DS07_dev_flights.parquet": {
+      "bytes": 493797,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "fc17f827dcc855ed0f42d83d1e1b4e16cdcf413e449c7c7c01fc60c2cbe07fa0"
+    },
+    "ncmapss/N-CMAPSS_DS07_dev_ts10s.parquet": {
+      "bytes": 68045310,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "5c302f83e0d19b36bfd35f7a9fe4cd6fa98790123484e702c59de78bf0d6b544"
+    },
+    "ncmapss/N-CMAPSS_DS07_test_flights.parquet": {
+      "bytes": 360676,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "ff0010575723990ce889bc18749bd9c63ad961915259900a99195f945fe30a76"
+    },
+    "ncmapss/N-CMAPSS_DS07_test_ts10s.parquet": {
+      "bytes": 44710628,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "d4ec007fe58dac7c8899f1006e882f19af20916133760768e11ef1b47de763e5"
+    },
+    "ncmapss/N-CMAPSS_DS08a-009_dev_flights.parquet": {
+      "bytes": 679527,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "01194fb445dd8264b23878da27d0ad304483ca5df5ff45d41a7009437521dbcb"
+    },
+    "ncmapss/N-CMAPSS_DS08a-009_dev_ts10s.parquet": {
+      "bytes": 75988999,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "d7638a0c24580d2d5cbfb9c56bc1e75245e763b6749e38b534e71558f22f5956"
+    },
+    "ncmapss/N-CMAPSS_DS08a-009_test_flights.parquet": {
+      "bytes": 451429,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "e31710c4150573359c2f9078a68f52f8b408b44cf10ea51997e3eaf9ebbdfbc6"
+    },
+    "ncmapss/N-CMAPSS_DS08a-009_test_ts10s.parquet": {
+      "bytes": 58372064,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "8a96fddc17f35849e4d3eec115276b28af52fb1e72f19a098a1ed9122c9004a8"
+    },
+    "ncmapss/N-CMAPSS_DS08c-008_dev_flights.parquet": {
+      "bytes": 414065,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "ad6c3286e472523a2441be030a11f69b56ef1a7ae07a0fd609d13abb8b28d92e"
+    },
+    "ncmapss/N-CMAPSS_DS08c-008_dev_ts10s.parquet": {
+      "bytes": 68134945,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "f86af7c9f9ffd04659683aff06377af9108e95155867c5df3f9870fd86a6c0dc"
+    },
+    "ncmapss/N-CMAPSS_DS08c-008_test_flights.parquet": {
+      "bytes": 309163,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "483f45f03d0a9a3ff913489c852e9f7c8292da5656e17481dabd32bf23470256"
+    },
+    "ncmapss/N-CMAPSS_DS08c-008_test_ts10s.parquet": {
+      "bytes": 33324357,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "c3ab187cd94a3e802e1b1d2b9abfcc93776c2b39b3f83be45fe46b7d3cdd868c"
+    },
+    "ncmapss/N-CMAPSS_Example_data_loading_and_exploration.ipynb": {
+      "bytes": 4598892,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "854e6d414679c65f57323095e3d5acd3d925a9a7e9756faf7453bf4ed122d7bb"
+    },
+    "ncmapss/Run_to_Failure_Simulation_Under_Real_Flight_Conditions_Dataset.pdf": {
+      "bytes": 857554,
+      "derived_from": "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip",
+      "sha256": "39a1860bc3d2ed867b8f4c3b09a07fc1971b817d325d97036a3e6c50499821b0"
+    },
+    "phm08/Challenge Data Description 2016.pdf": {
+      "bytes": 326053,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip",
+      "sha256": "e1d1ef5e2abf3970957e0b6a7cbaa2af7e339deea96795e945303194414e1dca"
+    },
+    "phm08/final_test.txt": {
+      "bytes": 9268393,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip",
+      "sha256": "8f6a857757a0bc0a2d04de0239b40e74fab72e313ade00342669c7364b475a7c"
+    },
+    "phm08/readme.txt": {
+      "bytes": 5056,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip",
+      "sha256": "c63da94ba642cc5cc175891dd718e684d5cddb6cc2a9c4ba73f3c6c8463e9bf6"
+    },
+    "phm08/test.txt": {
+      "bytes": 5004220,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip",
+      "sha256": "0109aa91930961e86f2e972ebb2887896281c18192db70c3ce77185b080e3850"
+    },
+    "phm08/train.txt": {
+      "bytes": 7714776,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip",
+      "sha256": "14792b7ec05e3b1e23e2943f4709bb326242b3c9d11dda0b8b686c7a3b7ed27f"
+    },
+    "phm2024/X_test.csv": {
+      "bytes": 1073339,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_test_data.zip",
+      "sha256": "d90de7b1a5ece6a4ff1f5864d69a6924cbd2429724fa2a5124f58d11c0059bbf"
+    },
+    "phm2024/X_train.csv": {
+      "bytes": 40422620,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_training_data.zip",
+      "sha256": "c504b5b12e96380c5b503a9f7bfab55753bfcb13854118ac839717f2c4f8432f"
+    },
+    "phm2024/X_validation.csv": {
+      "bytes": 1073846,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_validation_data.zip",
+      "sha256": "9f35295a133d7c026f990c4da4760d86414e104306b580afb8d2cbf49dced78e"
+    },
+    "phm2024/y_train.csv": {
+      "bytes": 20536844,
+      "derived_from": "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_training_data.zip",
+      "sha256": "fed333982c25bb751609694dea07a81a92c1f96a4832019df2b3c9597caf0d51"
+    }
+  },
+  "raw": {
+    "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download": {
+      "bytes": 3236690412,
+      "name": "batch_2018-04-12.mat",
+      "sha256": "2aafee31308adee25e18d8b045c901805578b6e16ee518c6d56ca5d21250040d"
+    },
+    "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download": {
+      "bytes": 2007331155,
+      "name": "batch_2017-06-30.mat",
+      "sha256": "63ab200d09ecb237fee5ef3a5c5db76e3212e3206a0bd92f769e1427fed338b8"
+    },
+    "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download": {
+      "bytes": 3025320241,
+      "name": "batch_2017-05-12.mat",
+      "sha256": "9d928ab978f0e3c70b31cb833a749fedd35094d01af76475d69b40aa3497f5ba"
+    },
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_test_data.zip": {
+      "bytes": 359719,
+      "name": "PHM2024_test_data.zip",
+      "sha256": "1b8c7889531a855c23911164994992a5183dfebc280f16281a0f6224f745baed"
+    },
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_training_data.zip": {
+      "bytes": 22557757,
+      "name": "PHM2024_training_data.zip",
+      "sha256": "8d8daa7f68231d0e55d6505e0092ebd4606bfd494aa4970af198f562dc6c104d"
+    },
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm-na-2024%20(field%20dataset%201)/PHM2024_validation_data.zip": {
+      "bytes": 350754,
+      "name": "PHM2024_validation_data.zip",
+      "sha256": "9276525ed04ee92824c23ca17d95b5438ccf6fbb158ad9cbb4bb9b1d928db4f7"
+    },
+    "https://huggingface.co/datasets/abdu11ahmahm00d/papers-dataset-corpus/resolve/main/corpus/phm08/Challenge_Data.zip": {
+      "bytes": 5842715,
+      "name": "phm08_Challenge_Data.zip",
+      "sha256": "59bedd0ffcb33b4ab89dca84d24856c6e7c801b8ba32b0579a98384b544c9f53"
+    },
+    "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip": {
+      "bytes": 15760443389,
+      "name": "ncmapss.zip",
+      "sha256": "d1271732485dc1ed354e8c7d950edc196aa78ec48d78f38f2d9681dc82fb61c2"
+    },
+    "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip": {
+      "bytes": 12429152,
+      "name": "cmapss.zip",
+      "sha256": "c9c5dec12a945a82e8bb4446589d7fb3cc057b5e5d81fa1a12e25ee9912ad3b2"
+    }
+  },
+  "updated": "2026-11-11T13:09:38Z"
+}

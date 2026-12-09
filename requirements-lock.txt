@@ -1,0 +1,12 @@
+# Exact versions used for every result in the paper (Python 3.10.4, Windows 11, CPU only).
+# Install: pip install -r requirements-lock.txt && pip install -e . --no-deps
+h5py==3.16.0
+lightgbm==4.6.0
+matplotlib==3.10.7
+numpy==2.2.6
+pandas==2.3.1
+pyarrow==24.0.0
+pytest==9.0.3
+scikit-learn==1.7.2
+scipy==1.15.3
+tabulate==0.10.0

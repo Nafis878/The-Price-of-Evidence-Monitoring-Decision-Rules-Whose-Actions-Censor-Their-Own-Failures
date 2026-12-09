@@ -1,0 +1,59 @@
+% Architecture of the teardown-free certificate lifecycle (Figure 1). Pure TikZ, compiled with pdflatex.
+% All text is \footnotesize (9 pt in the IJCAI style); the picture is 17.76 cm wide (\textwidth = 17.78 cm).
+% Needs: \usetikzlibrary{arrows.meta,shapes.geometric} and the colours archblue, archorange, archgreen, archgray.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    >={Stealth[length=4.2pt,width=3.6pt]},
+    every node/.style={font=\footnotesize, inner sep=2.6pt},
+    box/.style 2 args={draw=#1!85!black, fill=#1!9, rounded corners=1.6pt, line width=0.55pt, text width=#2, align=center},
+    panel/.style={draw=black!22, fill=black!3, rounded corners=3pt, line width=0.4pt},
+    ptitle/.style={font=\footnotesize\bfseries, text=black!75, anchor=north west, inner sep=0pt},
+    tag/.style={font=\footnotesize\itshape, text=#1!72!black, inner sep=1.5pt, fill=black!3},
+    flow/.style={->, line width=0.65pt, draw=black!78},
+    aud/.style={->, line width=0.65pt, draw=archorange!90!black},
+    lab/.style={->, line width=0.7pt, draw=archgreen!80!black, dash pattern=on 2.4pt off 1.6pt},
+    back/.style={->, line width=0.65pt, draw=archblue!85!black}]
+  % ---------------------------------------------------------------- panels
+  \path[panel] (0.00,-0.12) rectangle (7.51,6.30);
+  \path[panel] (7.65,-0.12) rectangle (10.42,6.30);
+  \path[panel] (10.56,-0.12) rectangle (15.78,6.30);
+  \path[panel] (15.92,-0.12) rectangle (17.74,6.30);
+  \node[ptitle] at (0.14,6.17) {1\enspace Deployment: the action hides the outcome};
+  \node[ptitle] at (7.77,6.17) {2\enspace Evidence};
+  \node[ptitle] at (10.68,6.17) {3\enspace Anytime-valid detector};
+  \node[ptitle] at (16.04,6.17) {4\enspace Recovery};
+  % ---------------------------------------------------------------- panel 1
+  \node[box={archblue}{2.25cm}] (rule) at (1.36,3.25) {Asset $i$\\ ($T_i$ hidden)\\ certified rule $\pi$\\ triggers at $\tau_i$};
+  \node[draw=archorange!90!black, fill=archorange!12, diamond, aspect=1.2, line width=0.55pt, inner sep=1pt] (aud) at (3.20,3.25) {$A_i$};
+  \node[box={archgray}{3.30cm}] (cens) at (5.65,4.50) {\textbf{No audit} (prob.\ $1{-}p_i$)\\ replace at $\tau_i$\\ only $T_i>\tau_i$ is seen\\ \textit{undetectable (Thm.~4)}};
+  \node[box={archorange}{3.30cm}] (audit) at (5.65,2.00) {\textbf{Audit} (prob.\ $p_i$)\\ shielded delay $\le k{-}1$\\ $V_i^{+}$ revealed; may fail\\ \textit{the price (Thm.~7)}};
+  \node[box={archgreen}{2.60cm}] (free) at (1.52,0.55) {Label-free channels\\ (signature, risk)};
+  \draw[flow] (rule) -- (aud);
+  \draw[flow] (aud.east) -- ++(0.16,0) |- (cens.west);
+  \draw[aud]  (aud.east) -- ++(0.16,0) |- (audit.west);
+  \draw[lab]  (rule.south -| free.north) -- (free.north);
+  % ---------------------------------------------------------------- panel 2
+  \node[box={archorange}{2.35cm}] (loss) at (9.035,3.25) {Centered loss\\[2pt] $x_i=\dfrac{A_i(V_i^{+}{-}\varepsilon)}{p_i}$\\[4pt] \textit{unbiased (Thm.~5)}};
+  \draw[flow] (cens.east) -| node[pos=0.25, above, inner sep=1.8pt] {$x_i=0$} (loss.north);
+  \draw[aud]  (audit.east) -| (loss.south);
+  % ---------------------------------------------------------------- panel 3
+  \node[box={archblue}{2.20cm}] (ewma) at (12.15,4.50) {EWMA-GRAPA\\ wealth $E_t$};
+  \node[box={archblue}{2.20cm}] (mix) at (12.15,2.00) {Geometric\\ $\lambda$-mixture\\ e-detector $G_t$};
+  \node[box={archblue}{1.95cm}] (M) at (14.595,3.25) {$M_t{=}\dfrac{E_t{+}G_t}{2}$\\[4pt] revoke if\\ $M_t\ge 1/\alpha$\\ \textit{(Thm.~8)}};
+  \coordinate (split) at (10.76,3.25);
+  \draw[flow] (loss.east) -- (split) |- (ewma.west);
+  \draw[flow] (split) |- (mix.west);
+  \draw[flow] (ewma.east) -| (M.north);
+  \draw[flow] (mix.east) -| (M.south);
+  % ---------------------------------------------------------------- panel 4
+  \node[box={archgray}{1.40cm}] (rev) at (16.83,2.00) {\textbf{Revoke}\\ safe\\ default};
+  \node[box={archblue}{1.40cm}] (rec) at (16.83,4.50) {Explore,\\ recertify\\ \textit{(Thm.~6)}};
+  \draw[flow] (M.east) -- ++(0.19,0) |- (rev.west);
+  \draw[flow] (rev) -- (rec);
+  % ---------------------------------------------------------------- label-free alarms (Proposition 9)
+  \draw[lab] (free.east) -| node[pos=0.27, tag=archgreen] {revoke-on-alarm (Prop.~9)} (rev.south);
+  \fill[archgreen!72!black] (3.20,0.55) circle (1.2pt);
+  \draw[lab] (3.20,0.55) -- (aud.south);
+  \node[tag=archgreen, anchor=west, fill=none] at (3.29,0.86) {verify-on-alarm: $p_i\uparrow p_{\mathrm{alarm}}$};
+  % ---------------------------------------------------------------- new certificate back to the rule
+  \draw[back] (rec.north) -- (rec.north |- 0,5.64) -| node[pos=0.25, tag=archblue] {new certificate $\hat\pi$} (rule.north);
+\end{tikzpicture}

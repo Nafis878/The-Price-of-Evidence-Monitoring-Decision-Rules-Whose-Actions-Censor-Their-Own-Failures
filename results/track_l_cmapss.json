@@ -1,0 +1,20 @@
+{
+ "args": {
+  "domain": "cmapss",
+  "seeds": "5",
+  "eps": "0.1",
+  "delta": "0.1",
+  "alpha": "0.05",
+  "out": "None"
+ },
+ "spec": "G (rul <= 10 -> O replace)",
+ "sizes": {
+  "n_proposal": 30,
+  "n_calibration": 40,
+  "n_pre": 30,
+  "n_post": 100,
+  "arrival": 5,
+  "m": 20,
+  "n_recal": 30
+ }
+}

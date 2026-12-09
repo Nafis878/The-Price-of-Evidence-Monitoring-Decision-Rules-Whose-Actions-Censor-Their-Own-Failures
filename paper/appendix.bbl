@@ -1,0 +1,62 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Arias~Chao \bgroup \em et al.\egroup
+  }{2021}]{ariaschao2021aircraft}
+Manuel Arias~Chao, Chetan Kulkarni, Kai Goebel, and Olga Fink.
+\newblock Aircraft engine run-to-failure dataset under real flight conditions
+  for prognostics and diagnostics.
+\newblock {\em Data}, 6(1):5, 2021.
+
+\bibitem[\protect\citeauthoryear{Cutkosky and
+  Orabona}{2018}]{cutkosky2018black}
+Ashok Cutkosky and Francesco Orabona.
+\newblock Black-box reductions for parameter-free online learning in {B}anach
+  spaces.
+\newblock In {\em Proceedings of the 31st Conference on Learning Theory
+  ({COLT})}, pages 1493--1529, 2018.
+
+\bibitem[\protect\citeauthoryear{Page}{1954}]{page1954continuous}
+E.~S. Page.
+\newblock Continuous inspection schemes.
+\newblock {\em Biometrika}, 41(1/2):100--115, 1954.
+
+\bibitem[\protect\citeauthoryear{Ramdas \bgroup \em et al.\egroup
+  }{2023}]{ramdas2023game}
+Aaditya Ramdas, Peter Gr{\"u}nwald, Vladimir Vovk, and Glenn Shafer.
+\newblock Game-theoretic statistics and safe anytime-valid inference.
+\newblock {\em Statistical Science}, 38(4):576--601, 2023.
+
+\bibitem[\protect\citeauthoryear{Saxena \bgroup \em et al.\egroup
+  }{2008}]{saxena2008damage}
+Abhinav Saxena, Kai Goebel, Don Simon, and Neil Eklund.
+\newblock Damage propagation modeling for aircraft engine run-to-failure
+  simulation.
+\newblock In {\em Proceedings of the International Conference on Prognostics
+  and Health Management ({PHM})}, 2008.
+
+\bibitem[\protect\citeauthoryear{Severson \bgroup \em et al.\egroup
+  }{2019}]{severson2019data}
+Kristen~A. Severson, Peter~M. Attia, Norman Jin, Nicholas Perkins, Benben
+  Jiang, Zi~Yang, Michael~H. Chen, Muratahan Aykol, Patrick~K. Herring,
+  Dimitrios Fraggedakis, Martin~Z. Bazant, Stephen~J. Harris, William~C. Chueh,
+  and Richard~D. Braatz.
+\newblock Data-driven prediction of battery cycle life before capacity
+  degradation.
+\newblock {\em Nature Energy}, 4(5):383--391, 2019.
+
+\bibitem[\protect\citeauthoryear{Shin \bgroup \em et al.\egroup
+  }{2024}]{shin2024edetectors}
+Jaehyeok Shin, Aaditya Ramdas, and Alessandro Rinaldo.
+\newblock E-detectors: A nonparametric framework for sequential change
+  detection.
+\newblock {\em The New England Journal of Statistics in Data Science},
+  2(2):229--260, 2024.
+
+\bibitem[\protect\citeauthoryear{Waudby-Smith and
+  Ramdas}{2024}]{waudby2024estimating}
+Ian Waudby-Smith and Aaditya Ramdas.
+\newblock Estimating means of bounded random variables by betting.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  86(1):1--27, 2024.
+
+\end{thebibliography}

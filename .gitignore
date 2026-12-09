@@ -1,0 +1,8 @@
+# Raw and processed datasets are not redistributed: run `python -m phmbench.data.fetch --out data`
+data/*
+!data/MANIFEST.json
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.egg-info/

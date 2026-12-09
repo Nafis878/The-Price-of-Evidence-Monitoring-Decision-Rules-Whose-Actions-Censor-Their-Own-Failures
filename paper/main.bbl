@@ -1,0 +1,212 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Angelopoulos \bgroup \em et al.\egroup
+  }{2025}]{angelopoulos2025learn}
+Anastasios~N. Angelopoulos, Stephen Bates, Emmanuel~J. Cand{\`e}s, Michael~I.
+  Jordan, and Lihua Lei.
+\newblock Learn then test: Calibrating predictive algorithms to achieve risk
+  control.
+\newblock {\em The Annals of Applied Statistics}, pages 1641--1662, 2025.
+
+\bibitem[\protect\citeauthoryear{Arias~Chao \bgroup \em et al.\egroup
+  }{2021}]{ariaschao2021aircraft}
+Manuel Arias~Chao, Chetan Kulkarni, Kai Goebel, and Olga Fink.
+\newblock Aircraft engine run-to-failure dataset under real flight conditions
+  for prognostics and diagnostics.
+\newblock {\em Data}, 6(1):5, 2021.
+
+\bibitem[\protect\citeauthoryear{Clopper and Pearson}{1934}]{clopper1934use}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of
+  the binomial.
+\newblock {\em Biometrika}, 26(4):404--413, 1934.
+
+\bibitem[\protect\citeauthoryear{Cutkosky and
+  Orabona}{2018}]{cutkosky2018black}
+Ashok Cutkosky and Francesco Orabona.
+\newblock Black-box reductions for parameter-free online learning in {B}anach
+  spaces.
+\newblock In {\em Proceedings of the 31st Conference on Learning Theory
+  ({COLT})}, pages 1493--1529, 2018.
+
+\bibitem[\protect\citeauthoryear{Davidov \bgroup \em et al.\egroup
+  }{2025}]{davidov2025conformalized}
+Hen Davidov, Shai Feldman, Gil Shamai, Ron Kimmel, and Yaniv Romano.
+\newblock Conformalized survival analysis for general right-censored data.
+\newblock In {\em International Conference on Learning Representations
+  ({ICLR})}, 2025.
+
+\bibitem[\protect\citeauthoryear{Dud{\'i}k \bgroup \em et al.\egroup
+  }{2011}]{dudik2011doubly}
+Miroslav Dud{\'i}k, John Langford, and Lihong Li.
+\newblock Doubly robust policy evaluation and learning.
+\newblock In {\em Proceedings of the 28th International Conference on Machine
+  Learning ({ICML})}, pages 1097--1104, 2011.
+
+\bibitem[\protect\citeauthoryear{Giacobbe \bgroup \em et al.\egroup
+  }{2026}]{giacobbe2026runtime}
+Mirco Giacobbe, Thomas~A. Henzinger, Konstantin Kueffner, Emily Yu, and Djordje
+  {\v{Z}}ikeli{\'c}.
+\newblock Runtime monitoring of supermartingale certificates.
+\newblock arXiv preprint arXiv:2610.19701, 2026.
+
+\bibitem[\protect\citeauthoryear{Helmbold \bgroup \em et al.\egroup
+  }{2000}]{helmbold2000apple}
+David~P. Helmbold, Nicholas Littlestone, and Philip~M. Long.
+\newblock Apple tasting.
+\newblock {\em Information and Computation}, 161(2):85--139, 2000.
+
+\bibitem[\protect\citeauthoryear{Holm}{1979}]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem[\protect\citeauthoryear{Khosravi and
+  Huo}{2026}]{khosravi2026selective}
+Khosravi and Huo.
+\newblock Conformal selective acting: Anytime-valid risk control for
+  {RLVR}-trained {LLM}s.
+\newblock In {\em Advances in Neural Information Processing Systems
+  ({NeurIPS})}, 2026.
+
+\bibitem[\protect\citeauthoryear{Lakkaraju \bgroup \em et al.\egroup
+  }{2017}]{lakkaraju2017selective}
+Himabindu Lakkaraju, Jon Kleinberg, Jure Leskovec, Jens Ludwig, and Sendhil
+  Mullainathan.
+\newblock The selective labels problem: Evaluating algorithmic predictions in
+  the presence of unobservables.
+\newblock In {\em Proceedings of the 23rd {ACM} {SIGKDD} International
+  Conference on Knowledge Discovery and Data Mining}, pages 275--284, 2017.
+
+\bibitem[\protect\citeauthoryear{Lindon and Kallus}{2026}]{lindon2026design}
+Michael Lindon and Nathan Kallus.
+\newblock Design-based anytime-valid inference for randomized experiments with
+  delayed outcomes and staggered entry.
+\newblock arXiv preprint arXiv:2603.25971, 2026.
+
+\bibitem[\protect\citeauthoryear{Lorden}{1971}]{lorden1971procedures}
+Gary Lorden.
+\newblock Procedures for reacting to a change in distribution.
+\newblock {\em The Annals of Mathematical Statistics}, 42(6):1897--1908, 1971.
+
+\bibitem[\protect\citeauthoryear{Page}{1954}]{page1954continuous}
+E.~S. Page.
+\newblock Continuous inspection schemes.
+\newblock {\em Biometrika}, 41(1/2):100--115, 1954.
+
+\bibitem[\protect\citeauthoryear{Podkopaev and
+  Ramdas}{2022}]{podkopaev2022tracking}
+Aleksandr Podkopaev and Aaditya Ramdas.
+\newblock Tracking the risk of a deployed model and detecting harmful
+  distribution shifts.
+\newblock In {\em International Conference on Learning Representations
+  ({ICLR})}, 2022.
+
+\bibitem[\protect\citeauthoryear{Prinster \bgroup \em et al.\egroup
+  }{2025}]{prinster2025watch}
+Drew Prinster, Xing Han, Anqi Liu, and Suchi Saria.
+\newblock {WATCH}: Adaptive monitoring for {AI} deployments via
+  weighted-conformal martingales.
+\newblock In {\em Proceedings of the 42nd International Conference on Machine
+  Learning ({ICML})}, 2025.
+
+\bibitem[\protect\citeauthoryear{Prinster \bgroup \em et al.\egroup
+  }{2026}]{prinster2026policy}
+Drew Prinster, Clara Fannjiang, Ji~Won Park, Kyunghyun Cho, Anqi Liu, Suchi
+  Saria, and Samuel Stanton.
+\newblock Conformal policy control.
+\newblock In {\em Proceedings of the 43rd International Conference on Machine
+  Learning ({ICML})}, 2026.
+
+\bibitem[\protect\citeauthoryear{Raman \bgroup \em et al.\egroup
+  }{2023}]{raman2023apple}
+Vinod Raman, Unique Subedi, Ananth Raman, and Ambuj Tewari.
+\newblock Apple tasting: Combinatorial dimensions and minimax rates.
+\newblock arXiv preprint arXiv:2310.19064, 2023.
+
+\bibitem[\protect\citeauthoryear{Ramdas \bgroup \em et al.\egroup
+  }{2023}]{ramdas2023game}
+Aaditya Ramdas, Peter Gr{\"u}nwald, Vladimir Vovk, and Glenn Shafer.
+\newblock Game-theoretic statistics and safe anytime-valid inference.
+\newblock {\em Statistical Science}, 38(4):576--601, 2023.
+
+\bibitem[\protect\citeauthoryear{Robins and
+  Rotnitzky}{1992}]{robins1992recovery}
+James~M. Robins and Andrea Rotnitzky.
+\newblock Recovery of information and adjustment for dependent censoring using
+  surrogate markers.
+\newblock In Nicholas~P. Jewell, Klaus Dietz, and Vernon~T. Farewell, editors,
+  {\em {AIDS} Epidemiology: Methodological Issues}, pages 297--331.
+  Birkh{\"a}user, Boston, 1992.
+
+\bibitem[\protect\citeauthoryear{Saxena \bgroup \em et al.\egroup
+  }{2008}]{saxena2008damage}
+Abhinav Saxena, Kai Goebel, Don Simon, and Neil Eklund.
+\newblock Damage propagation modeling for aircraft engine run-to-failure
+  simulation.
+\newblock In {\em Proceedings of the International Conference on Prognostics
+  and Health Management ({PHM})}, 2008.
+
+\bibitem[\protect\citeauthoryear{Severson \bgroup \em et al.\egroup
+  }{2019}]{severson2019data}
+Kristen~A. Severson, Peter~M. Attia, Norman Jin, Nicholas Perkins, Benben
+  Jiang, Zi~Yang, Michael~H. Chen, Muratahan Aykol, Patrick~K. Herring,
+  Dimitrios Fraggedakis, Martin~Z. Bazant, Stephen~J. Harris, William~C. Chueh,
+  and Richard~D. Braatz.
+\newblock Data-driven prediction of battery cycle life before capacity
+  degradation.
+\newblock {\em Nature Energy}, 4(5):383--391, 2019.
+
+\bibitem[\protect\citeauthoryear{Shafer and Vovk}{2019}]{shafer2019game}
+Glenn Shafer and Vladimir Vovk.
+\newblock {\em Game-Theoretic Foundations for Probability and Finance}.
+\newblock Wiley, Hoboken, NJ, 2019.
+
+\bibitem[\protect\citeauthoryear{Shafer}{2021}]{shafer2021testing}
+Glenn Shafer.
+\newblock Testing by betting: A strategy for statistical and scientific
+  communication.
+\newblock {\em Journal of the Royal Statistical Society: Series A},
+  184(2):407--478, 2021.
+
+\bibitem[\protect\citeauthoryear{Shin \bgroup \em et al.\egroup
+  }{2024}]{shin2024edetectors}
+Jaehyeok Shin, Aaditya Ramdas, and Alessandro Rinaldo.
+\newblock E-detectors: A nonparametric framework for sequential change
+  detection.
+\newblock {\em The New England Journal of Statistics in Data Science},
+  2(2):229--260, 2024.
+
+\bibitem[\protect\citeauthoryear{ter Schure \bgroup \em et al.\egroup
+  }{2020}]{terschure2020anytime}
+Judith ter Schure, Muriel~F. P{\'e}rez-Ortiz, Alexander Ly, and Peter~D.
+  Gr{\"u}nwald.
+\newblock The anytime-valid logrank test: Error control under continuous
+  monitoring with unlimited horizon.
+\newblock arXiv preprint arXiv:2011.06931, 2020.
+
+\bibitem[\protect\citeauthoryear{Ville}{1939}]{ville1939etude}
+Jean Ville.
+\newblock {\em {\'E}tude critique de la notion de collectif}.
+\newblock Gauthier-Villars, Paris, 1939.
+
+\bibitem[\protect\citeauthoryear{Vovk \bgroup \em et al.\egroup
+  }{2003}]{vovk2003testing}
+Vladimir Vovk, Ilia Nouretdinov, and Alexander Gammerman.
+\newblock Testing exchangeability on-line.
+\newblock In {\em Proceedings of the 20th International Conference on Machine
+  Learning ({ICML})}, pages 768--775, 2003.
+
+\bibitem[\protect\citeauthoryear{Wald}{1945}]{wald1945sequential}
+Abraham Wald.
+\newblock Sequential tests of statistical hypotheses.
+\newblock {\em The Annals of Mathematical Statistics}, 16(2):117--186, 1945.
+
+\bibitem[\protect\citeauthoryear{Waudby-Smith and
+  Ramdas}{2024}]{waudby2024estimating}
+Ian Waudby-Smith and Aaditya Ramdas.
+\newblock Estimating means of bounded random variables by betting.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  86(1):1--27, 2024.
+
+\end{thebibliography}

@@ -1,0 +1,32 @@
+{
+ "args": {
+  "domain": "ncmapss",
+  "seeds": "5",
+  "seed_start": "5",
+  "eps": "0.1",
+  "delta": "0.1",
+  "alpha": "0.05",
+  "margin": "None",
+  "modes": "teardown,failures,imputed,ipcw-c-0.3,ipcw-c-strat",
+  "monitors": "betting,three-channel-b,three-channel-v",
+  "proposers": "age,cbm-q10",
+  "out": "results\\final\\track_p_ncmapss_s5.parquet",
+  "n_post": "150",
+  "shifts": "None",
+  "explore_frac": "0.3",
+  "p_alarm": "0.5",
+  "explore_guard": "True",
+  "resume": "False",
+  "env_shield": "False"
+ },
+ "spec": "G (rul <= 10 -> O replace)",
+ "sizes": {
+  "n_proposal": 20,
+  "n_calibration": 25,
+  "n_pre": 20,
+  "n_post": 150,
+  "arrival": 2,
+  "m": 10,
+  "n_recal": 20
+ }
+}
